@@ -1,0 +1,10 @@
+<!-- A muted, looping gameplay clip from the press kit. js/cultgame.js plays it only while it's
+     on screen (or on click, for visitors who've asked for less motion).
+     Parameters: clip (file name in the press kit's CultGame-clips folder, without extension)
+     and label (what the clip shows, for screen readers). -->
+{%- assign clipKit = "downloads/pressKits/CultGame-Press-Kit/CultGame-clips" -%}
+<video class="featureClip img-fluid" muted loop playsinline preload="none"
+    poster="assets/cultgame/clips/{{ include.clip }}.jpg" aria-label="{{ include.label }} (gameplay clip)">
+    <source src="{{ clipKit }}/webm/{{ include.clip }}.webm" type="video/webm">
+    <source src="{{ clipKit }}/mp4/{{ include.clip }}.mp4" type="video/mp4">
+</video>

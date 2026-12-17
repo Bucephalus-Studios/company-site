@@ -1,0 +1,36 @@
+{%- comment -%}
+    Product card: one look for everything Bucephalus Studios makes.
+
+    This is the base the other cards build on. It knows nothing about where its
+    data comes from; repo-card.html and tool-card.html each turn their own data
+    into these parameters and include this file.
+
+    title, url      the name, and where it links
+    description     plain text
+    image           optional picture at the top of the card
+    badges          HTML for short facts beside the title (text spans or badge images)
+    install         optional install command, e.g. "pipx install gship"
+    meta            HTML for the small info line (license, dates)
+    actions         HTML for the buttons
+{%- endcomment -%}
+<div class="productCard">
+    {%- if include.image %}
+    <img src="{{ include.image }}" alt="" class="productCardImage" loading="lazy">
+    {%- endif %}
+    <div class="productCardTop">
+        <h3><a href="{{ include.url }}" target="_blank" rel="noopener" class="consoleOrange">{{ include.title | escape }}</a></h3>
+        <div class="productCardBadges">{{ include.badges }}</div>
+    </div>
+    <p class="productCardDescription">
+        {%- if include.description -%}
+            {{ include.description | escape }}
+        {%- else -%}
+            <span class="consoleCyan">No description available</span>
+        {%- endif -%}
+    </p>
+    {%- if include.install %}
+    <code class="productCardInstall">$ {{ include.install | escape }}</code>
+    {%- endif %}
+    <div class="productCardMeta">{{ include.meta }}</div>
+    <div class="productCardButtons">{{ include.actions }}</div>
+</div>

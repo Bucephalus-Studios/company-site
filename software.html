@@ -1,24 +1,49 @@
 ---
 layout: default
 title: "Software"
-description: "Free, open-source C++ libraries from Bucephalus Studios: the code and tools behind our games."
-scripts:
-  - js/github-repos.js
+description: "Free, open-source game developer tools and C++ libraries from Bucephalus Studios: the code and tools behind our games."
 ---
 <!--View-->
-<div id="view" class="container-full-width justify-content-center" align="center">
-    <div class="halfWidthColumn" style="margin-top: 40px;" align="left">
-        <h1 align="center">Software</h1>
-        <p style="margin-top: 20px;">
-            We support free-open-source software. Here you can download the code and tools we've used to make
-            our games completely for FREE. Please just follow the license associated with each software. That should
-            be pretty easy though, as most of them are akin to "do what you want with this, just don't sue us".
-            <br/><br/>
-            If you want to say thanks, dropping us a message, crediting us in your projects, or tipping us on Kofi are all appreciated :)
-        <div id="github-repositories" style="margin-top: 40px;">
-            <div id="github-repos-container">
-                <!-- Repository cards will be dynamically loaded here -->
-            </div>
+<div id="view" class="softwarePage">
+    <h1 align="center">Software</h1>
+    <p class="softwareIntro">
+        We support free and open-source software. Here you can download the code and tools we've used to make
+        our games completely for FREE. Please just follow the license associated with each software. That should
+        be pretty easy though, as most of them are akin to "do what you want with this, just don't sue us".
+        <br/><br/>
+        If you want to say thanks, dropping us a message, crediting us in your projects, or tipping us on Kofi are all appreciated :)
+    </p>
+
+    {%- comment -%} Sections and their products are listed in _data/software.yml {%- endcomment -%}
+    {%- for category in site.data.software.categories %}
+        {%- assign tools = category.tools -%}
+        {%- assign repos = nil -%}
+        {%- comment -%} site.github is filled in by GitHub Pages at build time; it's empty in local builds without a token {%- endcomment -%}
+        {%- if category.github_topic and site.github.public_repositories -%}
+            {%- assign repos = site.github.public_repositories | where_exp: "repo", "repo.topics contains category.github_topic" | where: "archived", false | sort: "stargazers_count" | reverse -%}
+        {%- endif -%}
+        {%- assign count = tools.size | plus: repos.size -%}
+
+        {%- if count > 0 %}
+    <section class="softwareCategory" id="{{ category.id }}">
+        <div class="softwareCategoryHeader">
+            <h2><img src="{{ category.label }}" alt="{{ category.title | escape }}" class="img-fluid"></h2>
+            <p class="consoleCyan">({{ count }} {% if count == 1 %}item{% else %}items{% endif %})</p>
+            <p>{{ category.blurb }}</p>
         </div>
-    </div>
+        <div class="softwareCardGrid">
+            {%- for tool in tools %}
+            {% include tool-card.html tool=tool %}
+            {%- endfor %}
+            {%- for repo in repos %}
+            {% include repo-card.html repo=repo %}
+            {%- endfor %}
+        </div>
+    </section>
+        {%- endif %}
+    {%- endfor %}
+
+    <p align="center" style="margin-top: 40px;">
+        Everything we've open-sourced is also on <a href="https://github.com/Bucephalus-Studios" target="_blank" class="consoleCyan">our GitHub</a>.
+    </p>
 </div>

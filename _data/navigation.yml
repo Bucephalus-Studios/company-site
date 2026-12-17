@@ -1,0 +1,22 @@
+# The site's main menu (_includes/header.html), in order.
+# url: where the link goes. page_url: the page's URL as Jekyll sees it (page.url), used to
+# mark the page you're on. Leave page_url out for links that leave the site.
+# With more games, CultGame can become a "Games" dropdown listing each one.
+- label: Home
+  url: index.html
+  page_url: /
+- label: About
+  url: about.html
+  page_url: /about.html
+- label: CultGame
+  url: cultgame.html
+  page_url: /cultgame.html
+- label: Software
+  url: software.html
+  page_url: /software.html
+- label: Links
+  url: https://linktr.ee/bucephalus_studios
+  external: true
+- label: Contact
+  url: contact.html
+  page_url: /contact.html

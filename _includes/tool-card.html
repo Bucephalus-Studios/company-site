@@ -1,0 +1,31 @@
+{%- comment -%}
+    Card for a tool people install and run, e.g. gship. Everything on it is
+    written by hand in _data/software.yml, except badge images (shields.io),
+    which stay up to date on their own.
+    Pass tool= one entry of a category's "tools" list.
+{%- endcomment -%}
+{%- assign tool = include.tool -%}
+
+{%- capture badges -%}
+    {%- for badge in tool.badges -%}
+        {%- if badge.image -%}
+            <img src="{{ badge.image }}" alt="{{ badge.text | escape }}" class="productBadgeImage">
+        {%- else -%}
+            <span>{{ badge.text | escape }}</span>
+        {%- endif -%}
+    {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture meta -%}
+    {%- for item in tool.meta -%}
+        <div><span class="consoleYellow">{{ item.label | escape }}:</span> <span class="consoleCyan">{{ item.text | escape }}</span></div>
+    {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture actions -%}
+    {%- for action in tool.actions -%}
+        <a href="{{ action.url }}" target="_blank" rel="noopener" class="productButton productButton-{{ action.style }}">{{ action.text | escape }}</a>
+    {%- endfor -%}
+{%- endcapture -%}
+
+{% include product-card.html title=tool.name url=tool.url description=tool.description install=tool.install badges=badges meta=meta actions=actions %}

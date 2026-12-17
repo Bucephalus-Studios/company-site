@@ -1,0 +1,20 @@
+# Our games, and the stores each one is on.
+# Store buttons (_includes/store-buttons.html) are drawn from this list in order,
+# so putting a game on a new store means adding one entry under its "stores".
+#
+# style: the button's colours, a class in assets/style.css (steamButton, itchButton, ...)
+
+cultgame:
+  name: CultGame
+  page: cultgame.html
+  stores:
+    - name: Steam
+      label: Wishlist on Steam
+      url: https://store.steampowered.com/app/2345980/CultGame/
+      icon: assets/steam-logo.svg
+      style: steamButton
+    - name: itch.io
+      label: Get it on itch.io
+      url: https://bucephalus.itch.io/cultgame
+      icon: assets/itchio-logo.svg
+      style: itchButton

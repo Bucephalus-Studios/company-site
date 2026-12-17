@@ -7,5 +7,14 @@ url: https://bucephalusstudios.com
 # Default link-preview image for pages that don't set their own "image"
 image: /assets/bucephaluslogo_cropped_bottom.png
 
+# GitHub Pages applies its Primer theme unless told not to. The site has its own
+# layout and styles, so turn it off (it only added an unused assets/css/style.css).
+theme: null
+
+# Files that are part of the repo but not the website
 exclude:
   - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/

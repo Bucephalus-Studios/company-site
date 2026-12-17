@@ -1,72 +1,45 @@
-<div id="header">
-    <div class="d-flex align-items-center">
-        <a href="https://bucephalusstudios.com/">
-            <img src="assets/bucephalus_avatar.png" height="120px" width="120px" style="margin : 20px;" id="logoImage">
+<!-- Site header: stone wall with the studio's medallion and name carved in, then the
+     rusted iron nav bar. Textures are in assets/theme/. -->
+<header id="header" class="siteHeader">
+    <div class="siteHeaderStone">
+        <a href="index.html" class="siteBrand">
+            <span class="siteBrandMedallion">
+                <img src="assets/bucephalus_avatar.png" width="200" height="200" alt="">
+            </span>
+            <span class="siteBrandName">Bucephalus Studios</span>
         </a>
-        <h1>Bucephalus Studios</h1>
     </div>
-    <!-- Navbar -->
-    <ul class="siteNav">
-        <li class="siteNavLeft">
-            <a href="index.html">
-                Home
+
+    <!-- Nav bar. Links come from _data/navigation.yml; the page you're on is marked. -->
+    <nav class="siteNavBar" aria-label="Main">
+        <ul class="siteNav">
+            {%- for item in site.data.navigation %}
+            <li>
+                <a href="{{ item.url }}"
+                    {%- if item.page_url and item.page_url == page.url %} aria-current="page"{% endif %}
+                    {%- if item.external %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}</a>
+            </li>
+            {%- endfor %}
+        </ul>
+        <div class="siteNavActions">
+            <a href="https://ko-fi.com/bucephalus_studios" target="_blank" rel="noopener" class="kofiButton">
+                <img src="assets/kofi_s_logo_nolabel.png" width="42" height="36" alt="">
+                <span class="hideOnPhone">Support us on</span> Ko-fi
             </a>
-        </li>
-        <li class="siteNavLeft">
-            <a href="about.html">
-                About
-            </a>
-        </li>
-        <li class="siteNavLeft">
-            <a href="games.html">
-                Games
-            </a>
-        </li>
-        <li class="siteNavLeft">
-            <a href="software.html">
-                Software
-            </a>
-        </li>
-        <li class="siteNavLeft">
-            <a href="https://linktr.ee/bucephalus_studios" target="_blank">
-                Links
-            </a>
-        </li>
-        <li class="siteNavLeft">
-            <a href="contact.html">
-                Contact
-            </a>
-        </li>
-        <!--
-        <div class="siteNavItem">
-            Shop
-        </div>
-        -->
-        <li id="kofiLink" class="siteNavRight">
-            <a href="https://ko-fi.com/bucephalus_studios" target="_blank" style="padding: 0px; margin: 14px 16px;">
-                <button class="kofiButton">
-                    <div style="position:relative; bottom:6px;">
-                        <img src="assets/kofi_s_logo_nolabel.png" width="42px" height="36px">
-                        Support us on Kofi
-                    </div>
-                </button>
-            </a>
-        </li>
-        <li class="siteNavRight">
-            <button id="email-list-signup-form-open-btn" class="subscribeButton" data-bs-toggle="modal" data-bs-target="#email-sign-up-modal"
-                    style="margin: 14px 16px;">
-                <img src="assets/letter-389108_640.png" width="24px" height="16px">
-                Subscribe to our newsletter
+            <button id="email-list-signup-form-open-btn" class="subscribeButton" data-bs-toggle="modal" data-bs-target="#email-sign-up-modal">
+                <img src="assets/letter-389108_640.png" width="24" height="16" alt="">
+                <span class="hideOnPhone">Subscribe to our</span> <span class="capitalizeOnPhone">newsletter</span>
             </button>
-        </li>
-    </ul>
+        </div>
+    </nav>
+
     <div>
-        <div class="modal fade" id="email-sign-up-modal" style="display: none;" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog">
-            <div class="modal-content">
+        <div class="modal fade" id="email-sign-up-modal" style="display: none;" tabindex="-1" aria-hidden="true" aria-labelledby="email-sign-up-modal-title">
+            <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content newsletterModal">
                 <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel"></h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="email-sign-up-modal-title">Subscribe to our newsletter</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                 <!-- MAILCHIMP EMAIL LIST SIGNUP FORM -->
@@ -77,7 +50,10 @@
                                 method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate"
                                 target="_blank">
                                 <div id="mc_embed_signup_scroll">
-                                    <h2>Subscribe to updates from Bucephalus Studios</h2>
+                                    <p class="newsletterPitch">
+                                        Get CultGame news, updates on progress, and new releases from Bucephalus Studios.
+                                        No spam, and you can unsubscribe anytime.
+                                    </p>
                                     <div class="indicates-required"><span class="asterisk">*</span> indicates required</div>
                                     <div class="mc-field-group"><label for="mce-EMAIL">Email Address <span
                                                 class="asterisk">*</span></label><input type="email" name="EMAIL" class="required email"
@@ -115,4 +91,4 @@
             </div>
         </div>
     </div>
-</div>
+</header>

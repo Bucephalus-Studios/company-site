@@ -1,60 +1,65 @@
 ---
 layout: default
+image: "/downloads/pressKits/CultGame-Press-Kit/CultGame-Art/main_capsule_v2.png"
+scripts:
+  - js/home.js
 ---
 <!--View-->
-<div id="view" class="container-full-width justify-content-center">
-    <div id="welcome-message" class="row g-0 justify-content-center"
-        style="margin-top : 40px">
-        <div class="col-11 col-md-6">
-            <div align="center">
-                <h1 class="consoleOrange">
-                    Welcome to Bucephalus Studios!
-                </h1>
-            </div>
-            <br/>
-            <p align="left">
-                We are a solo indie game development studio from Columbus, Ohio creating original games and contributing to free open-source software. 
-            </p>
+<div id="view" class="homePage">
 
+    <!-- Welcome: what the studio is about, in a few words -->
+    <section class="homeWelcome">
+        <h1 class="homeHeadline">Delightfully strange games, made with love &lt;3</h1>
+        <p class="homeSubhead">A one-person studio in Columbus, Ohio making original games and free open-source software.</p>
+    </section>
+
+    <!-- Current project: CultGame. Text and download on the left, art on the right with embers
+         rising through it. js/home.js scrolls the art through its frame for the parallax effect. -->
+    <section class="cultgameBanner" aria-labelledby="current-project-title">
+        <div class="cultgameBannerContent">
+            <p class="cultgameEyebrow">Our current project</p>
+            <h2 id="current-project-title" class="cultgameLogoHeading">
+                <a href="cultgame.html"><img src="assets/cultgame/cultgame-logo.png" alt="CultGame" class="cultgameLogo"></a>
+            </h2>
+            <p class="cultgameTagline consoleRed">It's time to play god.</p>
+            <p class="cultgamePitch">
+                Create your own cult, perform forbidden rituals, and crusade against the
+                filthy non-believers. CultGame is a cult simulator RPG where you start your
+                own cult in a procedurally generated fantasy world with haunting ASCII art.
+            </p>
+            <p class="cultgameDemoNote consoleYellow">Alpha Demo available now!</p>
+            {% include itch-widget.html %}
+            {% include store-buttons.html game="cultgame" align="start" %}
+            <a href="cultgame.html" class="consoleCyan cultgameMoreLink">More about CultGame &rarr;</a>
         </div>
-    </div>
-    <div id="current-project" class="row g-0 justify-content-center" 
-        style="margin-top : 40px;"
-    >
-        <h2 align="center"
-            style="margin-bottom: 20px;">
-            Our Current Project: CultGame
-        </h2>
-        <div class="col-11 col-md-4 d-flex align-items-center"> <!-- d-flex align-items-center -->
-            <div>
-                <div>
-                    <span>
-                        <span class="consoleRed">
-                            <span style="font-weight : bold;">It's time to play god.</span>
-                        </span>
-                        <br/>
-                        <br/>
-                        CultGame is a retro strategy RPG where you start your own religion in
-                        a procedurally generated fantasy world complete with haunting ASCII graphics.
-                    </span>
-                    <br/>
-                    <br/>
-                </div>
-                <div align="center">
-                    <span class="consoleYellow">
-                        Alpha Demo coming October 27th 2026!
-                    </span>
-                    <br/>
-                    <div class="storeButtons">
-                        <a href="https://store.steampowered.com/app/2345980/CultGame/" target="_blank" class="storeButton steamButton"><img src="assets/steam-logo.svg" alt="" class="storeIcon">Steam</a>
-                        <a href="https://bucephalus.itch.io/cultgame" target="_blank" class="storeButton itchButton"><img src="assets/itchio-logo.svg" alt="" class="storeIcon">Itch.io</a>
-                    </div>
-                </div>
+
+        <div class="cultgameArtFrame">
+            <!-- The art is taller than this frame; js/home.js scrolls it through the frame
+                 more slowly than the page, from the moon down to the orb -->
+            <a href="cultgame.html" class="cultgameArt" tabindex="-1">
+                <img src="assets/cultgame/capsule-art.webp" width="748" height="736"
+                    alt="A hooded skeletal cult leader with a skull-topped staff, cradling a dark orb before a glowing moon">
+            </a>
+            <!-- Embers rising through the art; purely decorative -->
+            <div class="cultgameEmbers" aria-hidden="true">
+                <span style="--x: 6%; --size: 9px; --dur: 9s; --delay: -1s; --drift: 30px; --sway: 2.6s;"><i></i></span>
+                <span style="--x: 14%; --size: 6px; --dur: 12s; --delay: -6s; --drift: -20px; --sway: 3.4s;"><i></i></span>
+                <span style="--x: 22%; --size: 12px; --dur: 10s; --delay: -3s; --drift: 40px; --sway: 2.9s;"><i></i></span>
+                <span style="--x: 29%; --size: 6px; --dur: 8s; --delay: -5s; --drift: -35px; --sway: 2.2s;"><i></i></span>
+                <span style="--x: 37%; --size: 10px; --dur: 13s; --delay: -9s; --drift: 25px; --sway: 3.8s;"><i></i></span>
+                <span style="--x: 45%; --size: 8px; --dur: 9s; --delay: -2s; --drift: -15px; --sway: 2.5s;"><i></i></span>
+                <span style="--x: 53%; --size: 14px; --dur: 14s; --delay: -11s; --drift: 45px; --sway: 4.2s;"><i></i></span>
+                <span style="--x: 60%; --size: 6px; --dur: 7s; --delay: -4s; --drift: -25px; --sway: 2.1s;"><i></i></span>
+                <span style="--x: 67%; --size: 10px; --dur: 11s; --delay: -8s; --drift: 20px; --sway: 3.1s;"><i></i></span>
+                <span style="--x: 74%; --size: 8px; --dur: 10s; --delay: -7s; --drift: -40px; --sway: 2.7s;"><i></i></span>
+                <span style="--x: 81%; --size: 13px; --dur: 12s; --delay: -10s; --drift: 15px; --sway: 3.6s;"><i></i></span>
+                <span style="--x: 88%; --size: 6px; --dur: 15s; --delay: -13s; --drift: 35px; --sway: 2.4s;"><i></i></span>
+                <span style="--x: 93%; --size: 9px; --dur: 16s; --delay: -14s; --drift: -30px; --sway: 3.9s;"><i></i></span>
+                <span style="--x: 33%; --size: 6px; --dur: 13s; --delay: -12s; --drift: 10px; --sway: 2.3s;"><i></i></span>
+                <span style="--x: 70%; --size: 8px; --dur: 9s; --delay: -15s; --drift: -10px; --sway: 3.3s;"><i></i></span>
+                <span style="--x: 18%; --size: 9px; --dur: 11s; --delay: -16s; --drift: 20px; --sway: 2.8s;"><i></i></span>
             </div>
         </div>
-        <div class="col-11 col-md-4 currentProjectCapsuleCol" align="center">
-            <img src="assets/cultgame-itch-capsule.png" alt="CultGame Capsule" width="100%" height="100%" class="currentProjectCapsule"
-                style="border-radius: 10px; max-width: 617px; max-height: 489px"/>
-        </div>
-    </div>
+    </section>
+
 </div>

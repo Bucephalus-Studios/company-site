@@ -1,0 +1,11 @@
+{%- comment -%}
+    A row of matching store buttons for one game, from _data/games.yml.
+    game=   the game's key in that file, e.g. "cultgame"
+    align=  optional: "start" to line the buttons up on the left (default: centred)
+{%- endcomment -%}
+{%- assign game = site.data.games[include.game] -%}
+<div class="storeButtons{% if include.align == 'start' %} storeButtonsStart{% endif %}">
+    {%- for store in game.stores %}
+    <a href="{{ store.url }}" target="_blank" rel="noopener" class="storeButton {{ store.style }}"><img src="{{ store.icon }}" alt="" class="storeIcon">{{ store.label }}</a>
+    {%- endfor %}
+</div>

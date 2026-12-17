@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Prototype rusted iron, tiles seamlessly: dark pitted iron with patches of
+       orange-brown rust. Flat (lit from straight on); bevels come from CSS shading. -->
+  <defs>
+    <filter id="rust" filterUnits="userSpaceOnUse" x="0" y="0" width="240" height="240" color-interpolation-filters="sRGB">
+      <!-- Fine grain, lit, for a pitted surface -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" seed="5" stitchTiles="stitch" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" result="grainHeight"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0"/>
+      <feDiffuseLighting in="grainHeight" surfaceScale="1.6" diffuseConstant="1" lighting-color="#fff" result="lit">
+        <feDistantLight azimuth="225" elevation="55"/>
+      </feDiffuseLighting>
+
+      <!-- Where the rust is: blotchy patches, thresholded -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="5" seed="9" stitchTiles="stitch" result="patches"/>
+      <feColorMatrix in="patches" type="matrix" result="patchAlpha"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.8 0 0 0 -0.78"/>
+      <feComponentTransfer in="patchAlpha" result="rustMask">
+        <feFuncA type="table" tableValues="0 0.25 0.6 0.8 0.85"/>
+      </feComponentTransfer>
+
+      <!-- Rust colour varies from dark red-brown to orange -->
+      <feColorMatrix in="patches" type="matrix" result="rustColour"
+        values="0.55 0 0 0 0.12   0.27 0 0 0 0.04   0.1 0 0 0 0.02   0 0 0 0 1"/>
+      <feFlood flood-color="#35302d" result="ironColour"/>
+
+      <feComposite in="rustColour" in2="rustMask" operator="in" result="rustOnly"/>
+      <feMerge result="colour">
+        <feMergeNode in="ironColour"/>
+        <feMergeNode in="rustOnly"/>
+      </feMerge>
+      <!-- Apply the lit grain to the colour -->
+      <feComposite in="lit" in2="colour" operator="arithmetic" k1="1.05" k2="0" k3="0" k4="0"/>
+    </filter>
+  </defs>
+  <rect width="240" height="240" fill="#000" filter="url(#rust)"/>
+</svg>

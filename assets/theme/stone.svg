@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160">
+  <!-- Prototype stone wall, tiles seamlessly: two courses of blocks, offset like brickwork.
+       Height map = bevelled block shapes plus noise, lit from the upper left. -->
+  <defs>
+    <filter id="stone" filterUnits="userSpaceOnUse" x="0" y="0" width="480" height="160" color-interpolation-filters="sRGB">
+      <!-- Rough surface -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="5" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" result="noiseHeight"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0"/>
+      <!-- Large patches so blocks differ in tone -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="3" stitchTiles="stitch" result="mottle"/>
+      <!-- Rounded block edges -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="bevel"/>
+      <feComposite in="noiseHeight" in2="bevel" operator="arithmetic" k1="0" k2="0.45" k3="0.75" k4="0" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="5" diffuseConstant="1.15" lighting-color="#ffffff" result="lit">
+        <feDistantLight azimuth="225" elevation="38"/>
+      </feDiffuseLighting>
+      <!-- Tint the light to warm grey-brown stone, varied by the patches -->
+      <feColorMatrix in="mottle" type="matrix" result="tint"
+        values="0.20 0 0 0 0.22   0.17 0 0 0 0.19   0.15 0 0 0 0.17   0 0 0 0 1"/>
+      <feComposite in="lit" in2="tint" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="stoneColour"/>
+      <!-- Keep the colour only on the blocks; the gaps are dark mortar -->
+      <feComposite in="stoneColour" in2="SourceAlpha" operator="in" result="blocks"/>
+      <feFlood flood-color="#0c0908" result="mortar"/>
+      <feMerge>
+        <feMergeNode in="mortar"/>
+        <feMergeNode in="blocks"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#stone)">
+    <g fill="#fff">
+      <!-- Upper course: blocks at 0, 160, 320 -->
+      <rect x="3" y="3" width="154" height="74" rx="3"/>
+      <rect x="163" y="3" width="154" height="74" rx="3"/>
+      <rect x="323" y="3" width="154" height="74" rx="3"/>
+      <!-- Lower course, offset by half a block, wrapping at the edges -->
+      <rect x="-77" y="83" width="154" height="74" rx="3"/>
+      <rect x="83" y="83" width="154" height="74" rx="3"/>
+      <rect x="243" y="83" width="154" height="74" rx="3"/>
+      <rect x="403" y="83" width="154" height="74" rx="3"/>
+    </g>
+  </g>
+</svg>

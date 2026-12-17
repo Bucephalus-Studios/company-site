@@ -1,0 +1,45 @@
+# Sections of the Software page (software.html), in page order.
+#
+# A section lists its products in one or both of these ways:
+#   tools:         written out here by hand (see gship below), shown with _includes/tool-card.html
+#   github_topic:  every public repo in the Bucephalus-Studios org tagged with this topic,
+#                  shown with _includes/repo-card.html. GitHub Pages fetches the repos each
+#                  time it builds the site, so stars and dates are as of the last push.
+#
+# label: the cooltext.com image used as the section's heading. title is its alt text.
+
+categories:
+  - id: gamedev-tools
+    title: Gamedev Tools
+    label: assets/cooltext-game-dev-tools.png
+    blurb: "Some of the dev tools we've made and use ourselves."
+    tools:
+      - name: gship
+        url: https://pypi.org/project/gship/
+        description: "Upload your game's builds to Steam, itch.io, GOG and Game Jolt with one command."
+        install: pipx install gship
+        badges:
+          # shields.io keeps this image showing the latest version on PyPI
+          - image: https://img.shields.io/pypi/v/gship?label=PyPI&color=ffd343&labelColor=555555
+            text: Latest version on PyPI
+          - text: Python 3.10+
+        meta:
+          - label: License
+            text: MIT
+        actions:
+          - text: Get it on PyPI
+            url: https://pypi.org/project/gship/
+            style: package
+          - text: Source on GitHub
+            url: https://github.com/Bucephalus-Studios/gship
+            style: github
+
+  - id: cpp-libraries
+    title: C++ Libraries
+    label: assets/c++ library cooltext.png
+    blurb: "A bunch of code and libraries we've used to make CultGame."
+    github_topic: cpp-library
+
+# Documentation hosted on this site, by GitHub repo name
+docs:
+  stevensStringLib: softwareDocs/stevensStringLibDocs/index.html
