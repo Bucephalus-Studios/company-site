@@ -6,12 +6,14 @@
 #                  shown with _includes/repo-card.html. GitHub Pages fetches the repos each
 #                  time it builds the site, so stars and dates are as of the last push.
 #
-# label: the cooltext.com image used as the section's heading. title is its alt text.
+# title: the section's heading.
+# label: a cooltext.com heading image for the section. Not shown at the moment (the heading
+#   is plain text, styled like every other heading); kept in case we use them again.
 
 categories:
   - id: gamedev-tools
     title: Gamedev Tools
-    label: assets/cooltext-game-dev-tools.png
+    label: assets/images/headings/gamedev-tools.png
     blurb: "Some of the dev tools we've made and use ourselves."
     tools:
       - name: gship
@@ -36,7 +38,7 @@ categories:
 
   - id: cpp-libraries
     title: C++ Libraries
-    label: assets/c++ library cooltext.png
+    label: assets/images/headings/cpp-libraries.png
     blurb: "A bunch of code and libraries we've used to make CultGame."
     github_topic: cpp-library
 

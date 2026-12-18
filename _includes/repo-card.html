@@ -8,24 +8,24 @@
 {%- assign docs = site.data.software.docs[repo.name] -%}
 
 {%- capture badges -%}
-    <span title="Stars">&#11088; {{ repo.stargazers_count }}</span>
-    <span title="Forks">&#127860; {{ repo.forks_count }}</span>
+    <span title="Stars"><i class="bi bi-star-fill" aria-hidden="true"></i> {{ repo.stargazers_count }}<span class="visually-hidden"> stars</span></span>
+    <span title="Forks"><i class="bi bi-diagram-2-fill" aria-hidden="true"></i> {{ repo.forks_count }}<span class="visually-hidden"> forks</span></span>
     {%- if repo.language %}<span title="Primary language">{{ repo.language }}</span>{% endif -%}
 {%- endcapture -%}
 
 {%- capture meta -%}
-    <div><span class="consoleYellow">License:</span>
+    <div><span class="productCardMetaLabel">License:</span>
     {%- if repo.license and repo.license.spdx_id and repo.license.spdx_id != "NOASSERTION" %}
-        <a href="{{ repo.html_url }}/blob/{{ repo.default_branch }}/LICENSE" target="_blank" rel="noopener" class="consoleOrange">{{ repo.license.spdx_id }}</a>
-    {%- else %} <span class="consoleCyan">N/A</span>{% endif -%}
+        <a href="{{ repo.html_url }}/blob/{{ repo.default_branch }}/LICENSE" target="_blank" rel="noopener">{{ repo.license.spdx_id }}</a>
+    {%- else %} N/A{% endif -%}
     </div>
-    <div><span class="consoleYellow">Updated:</span> <span class="consoleCyan">{{ repo.pushed_at | date: "%b %-d, %Y" }}</span></div>
+    <div><span class="productCardMetaLabel">Updated:</span> {{ repo.pushed_at | date: "%b %-d, %Y" }}</div>
 {%- endcapture -%}
 
 {%- capture actions -%}
-    <a href="{{ repo.html_url }}" target="_blank" rel="noopener" class="productButton productButton-github">View on GitHub</a>
-    {%- if docs %}<a href="{{ docs }}" target="_blank" class="productButton productButton-docs">Documentation</a>{% endif -%}
-    {%- if repo.homepage and repo.homepage != "" %}<a href="{{ repo.homepage }}" target="_blank" rel="noopener" class="productButton productButton-demo">Live Demo</a>{% endif -%}
+    <a href="{{ repo.html_url }}" target="_blank" rel="noopener" class="siteButton siteButtonSmall"><i class="bi bi-github" aria-hidden="true"></i> View on GitHub</a>
+    {%- if docs %}<a href="{{ docs }}" target="_blank" class="siteButton siteButtonSmall siteButtonQuiet"><i class="bi bi-book" aria-hidden="true"></i> Documentation</a>{% endif -%}
+    {%- if repo.homepage and repo.homepage != "" %}<a href="{{ repo.homepage }}" target="_blank" rel="noopener" class="siteButton siteButtonSmall siteButtonQuiet"><i class="bi bi-play-fill" aria-hidden="true"></i> Live Demo</a>{% endif -%}
 {%- endcapture -%}
 
 {% include product-card.html title=repo.name url=repo.html_url description=repo.description badges=badges meta=meta actions=actions %}

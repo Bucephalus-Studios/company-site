@@ -5,14 +5,17 @@ description: "Free, open-source game developer tools and C++ libraries from Buce
 ---
 <!--View-->
 <div id="view" class="softwarePage">
-    <h1 align="center">Software</h1>
-    <p class="softwareIntro">
-        We support free and open-source software. Here you can download the code and tools we've used to make
-        our games completely for FREE. Please just follow the license associated with each software. That should
-        be pretty easy though, as most of them are akin to "do what you want with this, just don't sue us".
-        <br/><br/>
-        If you want to say thanks, dropping us a message, crediting us in your projects, or tipping us on Kofi are all appreciated :)
-    </p>
+    <h1 class="pageTitle">Software</h1>
+    <div class="pageIntro">
+        <p>
+            We support free and open-source software. Here you can download the code and tools we've used to make
+            our games completely for FREE. Please just follow the license associated with each software. That should
+            be pretty easy though, as most of them are akin to "do what you want with this, just don't sue us".
+        </p>
+        <p>
+            If you want to say thanks, dropping us a message, crediting us in your projects, or tipping us on Ko-fi are all appreciated :)
+        </p>
+    </div>
 
     {%- comment -%} Sections and their products are listed in _data/software.yml {%- endcomment -%}
     {%- for category in site.data.software.categories %}
@@ -27,9 +30,8 @@ description: "Free, open-source game developer tools and C++ libraries from Buce
         {%- if count > 0 %}
     <section class="softwareCategory" id="{{ category.id }}">
         <div class="softwareCategoryHeader">
-            <h2><img src="{{ category.label }}" alt="{{ category.title | escape }}" class="img-fluid"></h2>
-            <p class="consoleCyan">({{ count }} {% if count == 1 %}item{% else %}items{% endif %})</p>
-            <p>{{ category.blurb }}</p>
+            <h2 class="sectionTitle">{{ category.title }}</h2>
+            <p class="sectionSubtitle">{{ category.blurb }} <span class="sectionCount">({{ count }} {% if count == 1 %}item{% else %}items{% endif %})</span></p>
         </div>
         <div class="softwareCardGrid">
             {%- for tool in tools %}
@@ -43,7 +45,7 @@ description: "Free, open-source game developer tools and C++ libraries from Buce
         {%- endif %}
     {%- endfor %}
 
-    <p align="center" style="margin-top: 40px;">
-        Everything we've open-sourced is also on <a href="https://github.com/Bucephalus-Studios" target="_blank" class="consoleCyan">our GitHub</a>.
+    <p class="softwareOutro">
+        Everything we've open-sourced is also on <a href="https://github.com/Bucephalus-Studios" target="_blank" rel="noopener">our GitHub</a>.
     </p>
 </div>

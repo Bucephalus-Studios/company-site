@@ -5,10 +5,11 @@ title: Bucephalus Studios
 description: "Bucephalus Studios is a solo indie game studio from Columbus, Ohio creating original games and contributing to free open-source software."
 url: https://bucephalusstudios.com
 # Default link-preview image for pages that don't set their own "image"
-image: /assets/bucephaluslogo_cropped_bottom.png
+image: /assets/images/brand/bucephalus-logo.png
 
 # GitHub Pages applies its Primer theme unless told not to. The site has its own
-# layout and styles, so turn it off (it only added an unused assets/css/style.css).
+# layout and styles, so turn it off (otherwise it adds its own assets/css/style.css,
+# the same path as ours).
 theme: null
 
 # Files that are part of the repo but not the website

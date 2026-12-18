@@ -5,224 +5,209 @@ share_title: "CultGame - It's time to play god."
 description: "Create your own cult, perform forbidden rituals, and crusade against the filthy non-believers. It's time to play god. CultGame is a cult simulator RPG where you start your own cult in a procedurally generated fantasy world with haunting ASCII art. The free Alpha Demo is available now."
 image: "/downloads/pressKits/CultGame-Press-Kit/CultGame-Art/main_capsule_v2.png"
 scripts:
-  - js/cultgame.js
+  - assets/js/cultgame-hero.js
+  - assets/js/cultgame.js
 ---
 {%- assign kit = "downloads/pressKits/CultGame-Press-Kit" -%}
 <!--View-->
-<div id="view" class="container cultgamePage">
+<div id="view" class="cultgamePage">
 
-    <!-- Hero: what it is, and how to get it -->
-    <section class="cultgameHero row g-4 align-items-center">
-        <div class="col-12 col-lg-6" align="center">
-            <img src="assets/cultgame-itch-capsule.png" alt="CultGame key art" class="img-fluid" style="border-radius: 10px; max-width: min(600px, 100%);">
-        </div>
-        <div class="col-12 col-lg-6">
-            <h1 class="consoleOrange">CultGame</h1>
-            <p class="consoleRed" style="font-weight: bold; font-size: 22px;">It's time to play god.</p>
+    <!-- Hero: what it is, and how to get it (shared with the home page) -->
+    {% include cultgame-hero.html heading="h1" quick_facts=true %}
+
+    <div class="container pageWide">
+
+        <!-- In-page navigation -->
+        <nav class="cultgamePageNav" aria-label="CultGame page sections">
+            <a href="#trailers">Trailers</a>
+            <a href="#features">Features</a>
+            <a href="#story">Story</a>
+            <a href="#updates">Updates</a>
+            <a href="#press">Press Kit</a>
+        </nav>
+
+        <!-- Trailers -->
+        <section id="trailers" class="press-kit-section">
+            <h2 class="sectionTitle">Trailers</h2>
+            <div class="row g-4">
+                <div class="col-12 col-md-6">
+                    <h3>Alpha Demo Trailer</h3>
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.youtube-nocookie.com/embed/hRXN8Rpv2L8" title="CultGame Alpha Demo Trailer" loading="lazy"
+                            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <h3>Official Found Footage Trailer</h3>
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.youtube-nocookie.com/embed/QDNVpcJpY4c" title="CultGame Official Found Footage Trailer" loading="lazy"
+                            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Features -->
+        <section id="features" class="press-kit-section">
+            <h2 class="sectionTitle">Key Features</h2>
+
+            <div class="cultgameFeature row g-4 align-items-center">
+                <div class="col-12 col-md-5"><h3 class="cultgameFeatureTitle">Create and customize a religion</h3></div>
+                <div class="col-12 col-md-7">
+                    {% include feature-clip.html clip="cultgame_dominion_select" label="Choosing your cult's dominion" %}
+                </div>
+            </div>
+
+            <div class="cultgameFeature row g-4 align-items-center flex-md-row-reverse">
+                <div class="col-12 col-md-5"><h3 class="cultgameFeatureTitle">Procedurally generated worlds with unique histories and characters</h3></div>
+                <div class="col-12 col-md-7">
+                    {% include feature-clip.html clip="cultgame_world_generation" label="A world being generated" %}
+                </div>
+            </div>
+
+            <div class="cultgameFeature row g-4 align-items-center">
+                <div class="col-12 col-md-5"><h3 class="cultgameFeatureTitle">4X strategy gameplay focused on spreading your religion</h3></div>
+                <div class="col-12 col-md-7">
+                    {% include feature-clip.html clip="cultgame_preaching" label="Choosing where on the world map to preach" %}
+                </div>
+            </div>
+
+            <div class="cultgameFeature row g-4 align-items-center flex-md-row-reverse">
+                <div class="col-12 col-md-5"><h3 class="cultgameFeatureTitle">Roguelike MUD dungeon-crawl crusade gameplay</h3></div>
+                <div class="col-12 col-md-7">
+                    {% include feature-clip.html clip="cultgame_crusade_flirting" label="A crusader exploring a dungeon and flirting" %}
+                </div>
+            </div>
+
+            <div class="cultgameFeature row g-4 align-items-center">
+                <div class="col-12 col-md-5"><h3 class="cultgameFeatureTitle">Perform rituals to sacrifice your cultists, summon demons, and more!</h3></div>
+                <div class="col-12 col-md-7">
+                    {% include feature-clip.html clip="cultgame_ritual_sacrifice" label="Performing a ritual sacrifice" %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Story Synopsis -->
+        <section id="story" class="press-kit-section">
+            <h2 class="sectionTitle">Story Synopsis</h2>
             <p>
-                Create your own cult, perform forbidden rituals, and crusade against the filthy non-believers.
-                CultGame is a cult simulator RPG where you start your own religion in a procedurally generated
-                dark fantasy world with haunting ASCII art.
+                In CultGame, you create a character who decides to start their own cult in a procedurally
+                generated dark fantasy world with its own unique history, factions, and host of other religions to
+                compete against. No two playthroughs are ever the same.
             </p>
-            <p class="consoleYellow" style="font-weight: bold; margin-bottom: 0;">Alpha Demo available now!</p>
-            {% include itch-widget.html %}
-            {% include store-buttons.html game="cultgame" align="start" %}
-            <p class="cultgameQuickFacts">
-                Windows &amp; Linux &middot; Strategy RPG &middot; Solo-developed in C++ in Columbus, Ohio
+            <p>
+                As a cult leader, you will find yourself doing various fun activities such as preaching
+                to the unwashed masses, crusading against heathens, and performing forbidden rituals. All the while,
+                you'll gather faith to upgrade and customize your cult's beliefs and amass gold to invest in ventures
+                such as weapons, drugs, and real estate.
             </p>
-        </div>
-    </section>
+            <p>
+                Your cult will rise from obscurity to become a true force for change in the world,
+                and that change is entirely up to you. Your objective in CultGame can range from world domination to
+                launching yourself into the sun. With so many choices, CultGame dares to reward absurdity and meme-strategies
+                just as much as calculated planning is rewarded in traditional strategy games.
+            </p>
+            <h3>If you like these, you might like CultGame</h3>
+            <ul>
+                <li><a href="https://store.steampowered.com/app/975370/Dwarf_Fortress/" target="_blank">Dwarf Fortress</a></li>
+                <li><a href="https://store.steampowered.com/app/659540/Warsim_The_Realm_of_Aslona/" target="_blank">Warsim</a></li>
+                <li><a href="https://www.bay12games.com/lcs/" target="_blank">Liberal Crime Squad</a></li>
+                <li><a href="https://store.steampowered.com/app/722060/Dominions_5__Warriors_of_the_Faith/" target="_blank">Dominions</a></li>
+                <li><a href="https://store.steampowered.com/app/281990/Stellaris/" target="_blank">Stellaris</a></li>
+            </ul>
+        </section>
 
-    <!-- In-page navigation -->
-    <nav class="cultgamePageNav" aria-label="CultGame page sections">
-        <a href="#trailers">Trailers</a>
-        <a href="#features">Features</a>
-        <a href="#story">Story</a>
-        <a href="#updates">Updates</a>
-        <a href="#press">Press Kit</a>
-    </nav>
+        <!-- Newsletter call-to-action for players not ready to download yet -->
+        <section id="updates" class="press-kit-section newsletterCallout stonePanel">
+            <h2 class="sectionTitle">Follow CultGame's development</h2>
+            <p>
+                Get news about demo updates and the full release in your inbox, or read the devlogs on
+                <a href="https://bucephalus.itch.io/cultgame/devlog" target="_blank">itch.io</a>.
+            </p>
+            <button class="subscribeButton" data-bs-toggle="modal" data-bs-target="#email-sign-up-modal">
+                <span class="ctaSeal" aria-hidden="true">B</span>
+                Get CultGame news
+            </button>
+        </section>
 
-    <!-- Trailers -->
-    <section id="trailers" class="press-kit-section">
-        <h2>Trailers</h2>
-        <div class="row g-4">
-            <div class="col-12 col-md-6">
-                <h4>Alpha Demo Trailer</h4>
-                <div class="ratio ratio-16x9">
-                    <iframe src="https://www.youtube-nocookie.com/embed/hRXN8Rpv2L8" title="CultGame Alpha Demo Trailer" loading="lazy"
-                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
+        <!-- ===================== PRESS KIT ===================== -->
+        <section id="press" class="press-kit-section pressKit">
+            <h2 class="sectionTitle">Press Kit</h2>
+            <p>
+                Everything you need to cover CultGame. All assets may be used in coverage under the
+                <a href="downloads/pressKits/Bucephalus-Studios-Press-Kit-License.txt">press kit license</a>.
+                Need a Steam key, an interview, or something that isn't here? Email
+                <a href="mailto:jeff@bucephalusstudios.com">jeff@bucephalusstudios.com</a>.
+            </p>
+
+            <div class="pressKitDownload">
+                <a href="downloads/pressKits/CultGame-Press-Kit.zip" class="siteButton" download>
+                    <i class="bi bi-download" aria-hidden="true"></i> Download all assets (.zip, 27 MB)
+                </a>
+                <div class="pressKitDownloadNote">Screenshots, gameplay clips (GIF, MP4, WebM), key art, and logos</div>
             </div>
-            <div class="col-12 col-md-6">
-                <h4>Official Found Footage Trailer</h4>
-                <div class="ratio ratio-16x9">
-                    <iframe src="https://www.youtube-nocookie.com/embed/QDNVpcJpY4c" title="CultGame Official Found Footage Trailer" loading="lazy"
-                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Key Features -->
-    <section id="features" class="press-kit-section">
-        <h2>Key Features</h2>
+            <h3>Fact Sheet</h3>
+            <table class="factSheet stonePanel">
+                <tbody>
+                    <tr><th>Game Title</th><td>CultGame</td></tr>
+                    <tr><th>Developer</th><td>Bucephalus Studios LLC (Columbus, Ohio, USA)</td></tr>
+                    <tr><th>Publisher</th><td>Self-published</td></tr>
+                    <tr><th>Release Date</th><td>Alpha Demo: October 27, 2026 (out now, free on itch.io) / Full release TBD</td></tr>
+                    <tr><th>Platforms</th><td>Windows, Linux</td></tr>
+                    <tr>
+                        <th>Store Pages</th>
+                        <td>
+                            <a href="https://store.steampowered.com/app/2345980/CultGame/" target="_blank">Steam</a>,
+                            <a href="https://bucephalus.itch.io/cultgame" target="_blank">itch.io</a>
+                        </td>
+                    </tr>
+                    <tr><th>Genre</th><td>4X Strategy, RPG, Simulation</td></tr>
+                    <tr><th>Website</th><td><a href="https://bucephalusstudios.com/cultgame.html">bucephalusstudios.com/cultgame.html</a></td></tr>
+                    <tr><th>Press Contact</th><td><a href="mailto:jeff@bucephalusstudios.com">jeff@bucephalusstudios.com</a></td></tr>
+                </tbody>
+            </table>
 
-        <div class="cultgameFeature row g-4 align-items-center">
-            <div class="col-12 col-md-5"><h4>Create and customize a religion</h4></div>
-            <div class="col-12 col-md-7">
-                {% include feature-clip.html clip="cultgame_dominion_select" label="Choosing your cult's dominion" %}
-            </div>
-        </div>
+            <h3>Short Description</h3>
+            <p>
+                Create your own cult, perform forbidden rituals, and crusade against the filthy non-believers. It's time to play god.
+                CultGame is a cult simulator RPG where you start your own cult in a procedurally generated fantasy world with haunting ASCII art.
+            </p>
 
-        <div class="cultgameFeature row g-4 align-items-center">
-            <div class="col-12 col-md-5"><h4>Procedurally generated worlds with unique histories and characters</h4></div>
-            <div class="col-12 col-md-7">
-                {% include feature-clip.html clip="cultgame_world_generation" label="A world being generated" %}
-            </div>
-        </div>
+            <h3>About the Developer</h3>
+            <p>
+                Bucephalus Studios LLC is a solo indie game studio founded in 2021 by Jeff Stevens in Columbus, Ohio.
+            </p>
+            <p>
+                Constrained by being a programming noob, Jeff decided to make a silly create-your-own religion Madlibs
+                game in the command prompt that eventually grew Lovecraftian tentacles and transformed into something
+                horrifically larger and more outrageous than he ever originally intended.
+            </p>
+            <p>
+                Collaborating with Bucephalus Studios on CultGame is the award-winning ASCII artist <a href="https://littlebitspace.com/" target="_blank">littlebitspace</a>,
+                creating beautiful dark-fantasy ascii art for many parts of the game, and <a href="https://www.instagram.com/evan_c_stevens/" target="_blank">Evan Stevens</a>, a musician
+                bringing a groovy lofi hip-hop from hell soundtrack.
+            </p>
 
-        <div class="cultgameFeature row g-4 align-items-center">
-            <div class="col-12 col-md-5"><h4>4X strategy gameplay focused on spreading your religion</h4></div>
-            <div class="col-12 col-md-7">
-                {% include feature-clip.html clip="cultgame_preaching" label="Choosing where on the world map to preach" %}
-            </div>
-        </div>
+            <h3>Interesting Tech Specs</h3>
+            <p>
+                CultGame was developed entirely in C++ without a game engine. Built with the curses terminal library, CultGame runs entirely out
+                of your computer's command prompt! Due to virtually no graphical overhead, most computers should be
+                able to run the game without any problem whatsoever. Based on our research, CultGame should be able
+                to work on operating systems as old as Windows Vista.
+            </p>
 
-        <div class="cultgameFeature row g-4 align-items-center">
-            <div class="col-12 col-md-5"><h4>Roguelike MUD dungeon-crawl crusade gameplay</h4></div>
-            <div class="col-12 col-md-7">
-                {% include feature-clip.html clip="cultgame_crusade_flirting" label="A crusader exploring a dungeon and flirting" %}
-            </div>
-        </div>
-
-        <div class="cultgameFeature row g-4 align-items-center">
-            <div class="col-12 col-md-5"><h4>Perform rituals to sacrifice your cultists, summon demons, and more!</h4></div>
-            <div class="col-12 col-md-7">
-                {% include feature-clip.html clip="cultgame_ritual_sacrifice" label="Performing a ritual sacrifice" %}
-            </div>
-        </div>
-    </section>
-
-    <!-- Story Synopsis -->
-    <section id="story" class="press-kit-section">
-        <h2>Story Synopsis</h2>
-        <p>
-            In CultGame, you create a character who decides to start their own cult in a procedurally
-            generated dark fantasy world with its own unique history, factions, and host of other religions to
-            compete against. No two playthroughs are ever the same.
-        </p>
-        <p>
-            As a cult leader, you will find yourself doing various fun activities such as preaching
-            to the unwashed masses, crusading against heathens, and performing forbidden rituals. All the while,
-            you'll gather faith to upgrade and customize your cult's beliefs and amass gold to invest in ventures
-            such as weapons, drugs, and real estate.
-        </p>
-        <p>
-            Your cult will rise from obscurity to become a true force for change in the world,
-            and that change is entirely up to you. Your objective in CultGame can range from world domination to
-            launching yourself into the sun. With so many choices, CultGame dares to reward absurdity and meme-strategies
-            just as much as calculated planning is rewarded in traditional strategy games.
-        </p>
-        <h4 style="margin-top: 24px;">If you like these, you might like CultGame</h4>
-        <ul>
-            <li><a href="https://store.steampowered.com/app/975370/Dwarf_Fortress/" target="_blank">Dwarf Fortress</a></li>
-            <li><a href="https://store.steampowered.com/app/659540/Warsim_The_Realm_of_Aslona/" target="_blank">Warsim</a></li>
-            <li><a href="https://www.bay12games.com/lcs/" target="_blank">Liberal Crime Squad</a></li>
-            <li><a href="https://store.steampowered.com/app/722060/Dominions_5__Warriors_of_the_Faith/" target="_blank">Dominions</a></li>
-            <li><a href="https://store.steampowered.com/app/281990/Stellaris/" target="_blank">Stellaris</a></li>
-        </ul>
-    </section>
-
-    <!-- Newsletter call-to-action for players not ready to download yet -->
-    <section id="updates" class="press-kit-section newsletterCallout">
-        <h2>Follow CultGame's development</h2>
-        <p>
-            Get news about demo updates and the full release in your inbox, or read the devlogs on
-            <a href="https://bucephalus.itch.io/cultgame/devlog" target="_blank">itch.io</a>.
-        </p>
-        <button class="subscribeButton" data-bs-toggle="modal" data-bs-target="#email-sign-up-modal">
-            <img src="assets/letter-389108_640.png" alt="" width="24px" height="16px">
-            Subscribe to our newsletter
-        </button>
-    </section>
-
-    <!-- ===================== PRESS KIT ===================== -->
-    <section id="press" class="press-kit-section pressKit">
-        <h2>Press Kit</h2>
-        <p>
-            Everything you need to cover CultGame. All assets may be used in coverage under the
-            <a href="downloads/pressKits/Bucephalus-Studios-Press-Kit-License.txt">press kit license</a>.
-            Need a Steam key, an interview, or something that isn't here? Email
-            <a href="mailto:jeff@bucephalusstudios.com">jeff@bucephalusstudios.com</a>.
-        </p>
-
-        <div class="pressKitDownload">
-            <a href="downloads/pressKits/CultGame-Press-Kit.zip" class="storeButton itchButton" download>
-                Download all assets (.zip, 24 MB)
-            </a>
-            <div class="pressKitDownloadNote">Screenshots, gameplay clips (GIF, MP4, WebM), key art, and logos</div>
-        </div>
-
-        <h3>Fact Sheet</h3>
-        <table class="table fact-sheet-table">
-            <tbody>
-                <tr><th>Game Title</th><td>CultGame</td></tr>
-                <tr><th>Developer</th><td>Bucephalus Studios LLC (Columbus, Ohio, USA)</td></tr>
-                <tr><th>Publisher</th><td>Self-published</td></tr>
-                <tr><th>Release Date</th><td>Alpha Demo: October 27, 2026 (out now, free on itch.io) / Full release TBD</td></tr>
-                <tr><th>Platforms</th><td>Windows, Linux</td></tr>
-                <tr>
-                    <th>Store Pages</th>
-                    <td>
-                        <a href="https://store.steampowered.com/app/2345980/CultGame/" target="_blank">Steam</a>,
-                        <a href="https://bucephalus.itch.io/cultgame" target="_blank">itch.io</a>
-                    </td>
-                </tr>
-                <tr><th>Genre</th><td>4X Strategy, RPG, Simulation</td></tr>
-                <tr><th>Website</th><td><a href="https://bucephalusstudios.com/cultgame.html">bucephalusstudios.com/cultgame.html</a></td></tr>
-                <tr><th>Press Contact</th><td><a href="mailto:jeff@bucephalusstudios.com">jeff@bucephalusstudios.com</a></td></tr>
-            </tbody>
-        </table>
-
-        <h3>Short Description</h3>
-        <p>
-            Create your own cult, perform forbidden rituals, and crusade against the filthy non-believers. It's time to play god.
-            CultGame is a cult simulator RPG where you start your own cult in a procedurally generated fantasy world with haunting ASCII art.
-        </p>
-
-        <h3>About the Developer</h3>
-        <p>
-            Bucephalus Studios LLC is a solo indie game studio founded in 2021 by Jeff Stevens in Columbus, Ohio.
-        </p>
-        <p>
-            Constrained by being a programming noob, Jeff decided to make a silly create-your-own religion Madlibs
-            game in the command prompt that eventually grew Lovecraftian tentacles and transformed into something
-            horrifically larger and more outrageous than he ever originally intended.
-        </p>
-        <p>
-            Collaborating with Bucephalus Studios on CultGame is the award-winning ASCII artist <a href="https://littlebitspace.com/" target="_blank">littlebitspace</a>,
-            creating beautiful dark-fantasy ascii art for many parts of the game, and <a href="https://www.instagram.com/evan_c_stevens/" target="_blank">Evan Stevens</a>, a musician
-            bringing a groovy lofi hip-hop from hell soundtrack.
-        </p>
-
-        <h3>Interesting Tech Specs</h3>
-        <p>
-            CultGame was developed entirely in C++ without a game engine. Built with the curses terminal library, CultGame runs entirely out
-            of your computer's command prompt! Due to virtually no graphical overhead, most computers should be
-            able to run the game without any problem whatsoever. Based on our research, CultGame should be able
-            to work on operating systems as old as Windows Vista.
-        </p>
-
-        <h3>Media Assets</h3>
-        <ul>
-            <li><strong>Trailers:</strong>
-                <a href="https://www.youtube.com/watch?v=hRXN8Rpv2L8" target="_blank">Alpha Demo Trailer</a>,
-                <a href="https://www.youtube.com/watch?v=QDNVpcJpY4c" target="_blank">Official Found Footage Trailer</a>
-            </li>
-            <li><a href="downloads/pressKits/CultGame-Press-Kit.zip" download>All assets (.zip, 24 MB): screenshots, gameplay clips, logos, key art</a></li>
-            <li><a href="downloads/pressKits/Bucephalus-Studios-Press-Kit-License.txt">License</a></li>
-        </ul>
-    </section>
+            <h3>Media Assets</h3>
+            <ul>
+                <li><strong>Trailers:</strong>
+                    <a href="https://www.youtube.com/watch?v=hRXN8Rpv2L8" target="_blank">Alpha Demo Trailer</a>,
+                    <a href="https://www.youtube.com/watch?v=QDNVpcJpY4c" target="_blank">Official Found Footage Trailer</a>
+                </li>
+                <li><a href="downloads/pressKits/CultGame-Press-Kit.zip" download>All assets (.zip, 27 MB): screenshots, gameplay clips, logos, key art</a></li>
+                <li><a href="downloads/pressKits/Bucephalus-Studios-Press-Kit-License.txt">License</a></li>
+            </ul>
+        </section>
+    </div>
 </div>

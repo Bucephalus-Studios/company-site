@@ -1,5 +1,23 @@
-<div id="footer" align="center">
-    &copy; 2023&ndash;{{ site.time | date: "%Y" }} Bucephalus Studios LLC. All rights reserved.
+<!-- Stone base of the page, guarded by a gargoyle at each end (CC0 render by yd,
+     opengameart.org/content/gargoyle). The right-hand one is the same image mirrored. -->
+<div id="footer">
+    <img class="footerGargoyle footerGargoyle-left" src="assets/images/theme/gargoyle.webp" width="123" height="170" alt="">
+    <img class="footerGargoyle footerGargoyle-right" src="assets/images/theme/gargoyle.webp" width="123" height="170" alt="">
+    <!-- Social links from _data/social.yml -->
+    <ul class="footerSocial">
+        {%- for link in site.data.social %}
+        <li>
+            <a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.label }}" title="{{ link.label }}">
+                {%- if link.image %}
+                <span class="footerSocialImage" style="-webkit-mask-image: url('{{ link.image }}'); mask-image: url('{{ link.image }}')" aria-hidden="true"></span>
+                {%- else %}
+                <i class="bi bi-{{ link.icon }}" aria-hidden="true"></i>
+                {%- endif %}
+            </a>
+        </li>
+        {%- endfor %}
+    </ul>
+    <p class="footerCopyright">&copy; 2023&ndash;{{ site.time | date: "%Y" }} Bucephalus Studios LLC. All rights reserved.</p>
     <div class="visitor-counter">
         <img src="https://hits.sh/bucephalusstudios.com.svg?style=for-the-badge&label=VISITORS&color=AA5500&labelColor=191413" alt="Visitor counter"/>
     </div>
@@ -9,5 +27,6 @@
 {%- for script in page.scripts %}
 <script type="text/javascript" src="{{ script }}"></script>
 {%- endfor %}
-<script type="text/javascript" src="js/metricool.js"></script>
+<script type="text/javascript" src="assets/js/runestones.js"></script>
+<script type="text/javascript" src="assets/js/metricool.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>

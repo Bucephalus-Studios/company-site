@@ -1,0 +1,37 @@
+# Where to find Bucephalus Studios, shown as icons in the footer (_includes/footer.html), in
+# order. Mirrors the Linktree, which is listed last for everything in one place.
+# icon: a Bootstrap Icons name (icons.getbootstrap.com), or for a brand it doesn't have,
+#   image: a single-colour SVG in assets/images/icons/ (drawn in the footer's gold).
+- label: CultGame Discord
+  url: https://discord.gg/4uZqjCkxxm
+  icon: discord
+- label: YouTube
+  url: https://www.youtube.com/channel/UCv5AtnPDqm8RbaH8qBZ_R5w
+  icon: youtube
+- label: CultGame on Steam
+  url: https://store.steampowered.com/app/2345980/CultGame/
+  icon: steam
+- label: CultGame on itch.io
+  url: https://bucephalus.itch.io/cultgame
+  image: assets/images/icons/itchio.svg
+- label: r/cultgame on Reddit
+  url: https://www.reddit.com/r/cultgame/
+  icon: reddit
+- label: X
+  url: https://x.com/BucephalusStud1
+  icon: twitter-x
+- label: Instagram
+  url: https://instagram.com/bucephalus_studios
+  icon: instagram
+- label: TikTok
+  url: https://tiktok.com/@bucephalus_studios
+  icon: tiktok
+- label: Facebook
+  url: https://www.facebook.com/profile.php?id=100092695995277
+  icon: facebook
+- label: GitHub
+  url: https://github.com/Bucephalus-Studios
+  icon: github
+- label: All our links (Linktree)
+  url: https://linktr.ee/bucephalus_studios
+  icon: link-45deg

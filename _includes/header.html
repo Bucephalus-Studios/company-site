@@ -1,36 +1,63 @@
-<!-- Site header: stone wall with the studio's medallion and name carved in, then the
-     rusted iron nav bar. Textures are in assets/theme/. -->
+<!-- Site header: a stone slab with a burning torch at each end, holding the studio's
+     emblem and name (the way home), the menu of rune stones, and the Ko-fi and newsletter
+     buttons. Textures are in assets/images/theme/. -->
 <header id="header" class="siteHeader">
-    <div class="siteHeaderStone">
+    <nav class="siteNavBar" aria-label="Main">
+        {% include torch.html side="left" %}
         <a href="index.html" class="siteBrand">
-            <span class="siteBrandMedallion">
-                <img src="assets/bucephalus_avatar.png" width="200" height="200" alt="">
-            </span>
+            <img class="siteBrandEmblem" src="assets/images/brand/bucephalus-avatar.png" width="200" height="200" alt="">
             <span class="siteBrandName">Bucephalus Studios</span>
         </a>
-    </div>
 
-    <!-- Nav bar. Links come from _data/navigation.yml; the page you're on is marked. -->
-    <nav class="siteNavBar" aria-label="Main">
+        <!-- Rune stones from _data/navigation.yml; the page you're on is marked -->
         <ul class="siteNav">
             {%- for item in site.data.navigation %}
             <li>
-                <a href="{{ item.url }}"
+                <a href="{{ item.url }}" class="runeStone" data-magic="{{ item.magic }}"
                     {%- if item.page_url and item.page_url == page.url %} aria-current="page"{% endif %}
-                    {%- if item.external %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}</a>
+                    {%- if item.external %} target="_blank" rel="noopener"{% endif %}>
+                    <span class="runeGlyph" aria-hidden="true">{{ item.rune }}</span>
+                    <span class="runeLabel">{{ item.label }}</span>
+                    {%- if item.magic == "blood" %}
+                    <span class="runeDrips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                    {%- endif %}
+                </a>
             </li>
             {%- endfor %}
         </ul>
+        <!-- Filters for the rune stones' effects (see "Rune stones" in style.css).
+             bloodGoo, for the CultGame stone's drips: blur, then cut the alpha sharply so
+             nearby blobs merge like liquid, then a wet highlight from the upper left.
+             stormArc, for the Software stone's lightning: noise that shakes a plain outline
+             into a jagged arc, re-rolled eight times a second so it crackles. -->
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+            <filter id="bloodGoo" x="-20%" y="-20%" width="140%" height="160%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur"/>
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="goo"/>
+                <feSpecularLighting in="goo" surfaceScale="3" specularConstant="0.9" specularExponent="18" lighting-color="#ff9a9a" result="light">
+                    <fePointLight x="-40" y="-60" z="60"/>
+                </feSpecularLighting>
+                <feComposite in="light" in2="goo" operator="in" result="sheen"/>
+                <feComposite in="sheen" in2="goo" operator="arithmetic" k1="0" k2="0.55" k3="1" k4="0"/>
+            </filter>
+            <filter id="stormArc" x="-10%" y="-30%" width="120%" height="160%">
+                <feTurbulence type="turbulence" baseFrequency="0.08" numOctaves="2" seed="1" result="noise">
+                    <animate attributeName="seed" values="1;5;9;14;3;21;7;17" dur="1s" calcMode="discrete" repeatCount="indefinite"/>
+                </feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </svg>
         <div class="siteNavActions">
-            <a href="https://ko-fi.com/bucephalus_studios" target="_blank" rel="noopener" class="kofiButton">
-                <img src="assets/kofi_s_logo_nolabel.png" width="42" height="36" alt="">
-                <span class="hideOnPhone">Support us on</span> Ko-fi
+            <a href="https://ko-fi.com/bucephalus_studios" target="_blank" rel="noopener" class="kofiButton" aria-label="Support us on Ko-fi">
+                <span class="ctaCoin" aria-hidden="true"><img src="assets/images/icons/kofi.png" width="42" height="36" alt=""></span>
+                Support us
             </a>
             <button id="email-list-signup-form-open-btn" class="subscribeButton" data-bs-toggle="modal" data-bs-target="#email-sign-up-modal">
-                <img src="assets/letter-389108_640.png" width="24" height="16" alt="">
-                <span class="hideOnPhone">Subscribe to our</span> <span class="capitalizeOnPhone">newsletter</span>
+                <span class="ctaSeal" aria-hidden="true">B</span>
+                Get CultGame news
             </button>
         </div>
+        {% include torch.html side="right" %}
     </nav>
 
     <div>
@@ -38,7 +65,7 @@
             <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content newsletterModal">
                 <div class="modal-header">
-                <h5 class="modal-title" id="email-sign-up-modal-title">Subscribe to our newsletter</h5>
+                <h5 class="modal-title" id="email-sign-up-modal-title">Get CultGame news</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -81,11 +108,6 @@
                         <script
                             type="text/javascript">(function ($) { window.fnames = new Array(); window.ftypes = new Array(); fnames[0] = 'EMAIL'; ftypes[0] = 'email'; }(jQuery)); var $mcj = jQuery.noConflict(true);</script>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        Close
-                    </button>
                 </div>
             </div>
             </div>

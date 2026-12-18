@@ -1,10 +1,33 @@
 ---
 layout: default
 title: "Contact"
-description: "Get in touch with Bucephalus Studios."
+description: "Get in touch with Bucephalus Studios: email for business and press, Discord for the community, and the newsletter for CultGame news."
 ---
 <!--View-->
-<div id="view" class="container-full-width justify-content-center" align="center">
-    <img src="assets/cooltext-contact-darkmagic.png" alt="Contact" class="img-fluid">
-    <h3>Feel free to email me at jeff@bucephalusstudios.com</h3>
+<div id="view" class="pageWide contactPage">
+    <h1 class="pageTitle">Contact</h1>
+    <div class="contactGrid">
+        <section class="contactCard stonePanel" aria-labelledby="contact-email">
+            <i class="bi bi-envelope-paper contactIcon" aria-hidden="true"></i>
+            <h2 id="contact-email">Email</h2>
+            <p>Business, press, Steam keys, interviews, or anything else.</p>
+            <a href="mailto:jeff@bucephalusstudios.com" class="siteButton">jeff@bucephalusstudios.com</a>
+        </section>
+
+        <section class="contactCard stonePanel" aria-labelledby="contact-discord">
+            <i class="bi bi-discord contactIcon" aria-hidden="true"></i>
+            <h2 id="contact-discord">Discord</h2>
+            <p>Chat with other players and with me, share feedback, and report bugs.</p>
+            <a href="https://discord.gg/4uZqjCkxxm" target="_blank" rel="noopener" class="siteButton">Join the CultGame Discord</a>
+        </section>
+
+        <section class="contactCard stonePanel" aria-labelledby="contact-news">
+            <i class="bi bi-newspaper contactIcon" aria-hidden="true"></i>
+            <h2 id="contact-news">Newsletter</h2>
+            <p>CultGame news, updates on progress, and new releases, in your inbox.</p>
+            <button type="button" class="siteButton" data-bs-toggle="modal" data-bs-target="#email-sign-up-modal">Get CultGame news</button>
+        </section>
+    </div>
+
+    <p class="contactElsewhere">You'll also find us on the sites linked at the bottom of every page.</p>
 </div>

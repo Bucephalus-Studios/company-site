@@ -18,13 +18,20 @@
 
 {%- capture meta -%}
     {%- for item in tool.meta -%}
-        <div><span class="consoleYellow">{{ item.label | escape }}:</span> <span class="consoleCyan">{{ item.text | escape }}</span></div>
+        <div><span class="productCardMetaLabel">{{ item.label | escape }}:</span> {{ item.text | escape }}</div>
     {%- endfor -%}
 {%- endcapture -%}
 
 {%- capture actions -%}
+    {%- comment -%} The first action is the main one; each style has its own icon {%- endcomment -%}
     {%- for action in tool.actions -%}
-        <a href="{{ action.url }}" target="_blank" rel="noopener" class="productButton productButton-{{ action.style }}">{{ action.text | escape }}</a>
+        {%- case action.style -%}
+            {%- when "package" -%}{%- assign icon = "box-seam" -%}
+            {%- when "github" -%}{%- assign icon = "github" -%}
+            {%- when "docs" -%}{%- assign icon = "book" -%}
+            {%- else -%}{%- assign icon = "box-arrow-up-right" -%}
+        {%- endcase -%}
+        <a href="{{ action.url }}" target="_blank" rel="noopener" class="siteButton siteButtonSmall{% unless forloop.first %} siteButtonQuiet{% endunless %}"><i class="bi bi-{{ icon }}" aria-hidden="true"></i> {{ action.text | escape }}</a>
     {%- endfor -%}
 {%- endcapture -%}
 

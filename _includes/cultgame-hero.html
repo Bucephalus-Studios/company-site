@@ -1,0 +1,70 @@
+{%- comment -%}
+    CultGame's banner: the pitch, the itch widget and store buttons on the left; the key art on
+    the right with embers rising through it. Used on the home page and at the top of the
+    CultGame page. assets/js/cultgame-hero.js drifts the art slightly for a parallax effect
+    and pauses the embers while they're off screen (add it to the page's "scripts").
+
+    heading=      "h1" where it's the page's main heading, otherwise "h2" (the default)
+    eyebrow=      optional small line above the title, e.g. "Our current project"
+    quick_facts=  true to add the platform / genre line under the buttons
+    more_link=    true to add a "More about CultGame" link (for pages other than its own)
+{%- endcomment -%}
+{%- assign heading = include.heading | default: "h2" -%}
+{%- assign heading_id = "cultgame-banner-title" -%}
+<section class="cultgameBanner" aria-labelledby="{{ heading_id }}">
+    <div class="cultgameBannerContent">
+        {%- if include.eyebrow %}
+        <p class="cultgameEyebrow">{{ include.eyebrow }}</p>
+        {%- endif %}
+        <{{ heading }} id="{{ heading_id }}" class="cultgameLogoHeading">
+            <!-- The plain white title lettering is used as a stencil; CSS colours it and lights it -->
+            <a href="cultgame.html" class="cultgameLogoLink">
+                <span class="cultgameLogo" role="img" aria-label="CultGame"></span>
+            </a>
+        </{{ heading }}>
+        <p class="cultgameTagline consoleRed">It's time to play god.</p>
+        <p class="cultgamePitch">
+            Create your own cult, perform forbidden rituals, and crusade against the
+            filthy non-believers. CultGame is a cult simulator RPG where you start your
+            own cult in a procedurally generated fantasy world with haunting ASCII art.
+        </p>
+        <p class="cultgameDemoNote consoleYellow">Alpha Demo available now!</p>
+        {% include itch-widget.html %}
+        {% include store-buttons.html game="cultgame" align="start" %}
+        {%- if include.quick_facts %}
+        <p class="cultgameQuickFacts">Windows &amp; Linux &middot; Strategy RPG &middot; Solo-developed in C++ in Columbus, Ohio</p>
+        {%- endif %}
+        {%- if include.more_link %}
+        <a href="cultgame.html" class="cultgameMoreLink">More about CultGame &rarr;</a>
+        {%- endif %}
+    </div>
+
+    <div class="cultgameArtFrame">
+        <!-- The whole key art; assets/js/cultgame-hero.js drifts it slightly as the page scrolls -->
+        <a href="cultgame.html" class="cultgameArt" tabindex="-1">
+            <img src="assets/images/cultgame/key-art-900.webp" width="900" height="776"
+                srcset="assets/images/cultgame/key-art-900.webp 900w, assets/images/cultgame/key-art-1400.webp 1400w, assets/images/cultgame/key-art-1800.webp 1800w"
+                sizes="(max-width: 1099.98px) min(100vw, 900px), 900px"
+                alt="A hooded skeletal cult leader with a skull-topped staff, cradling a dark orb before a glowing moon">
+        </a>
+        <!-- Embers rising through the art; purely decorative -->
+        <div class="cultgameEmbers" aria-hidden="true">
+            <span style="--x: 6%; --size: 9px; --dur: 9s; --delay: -1s; --drift: 30px; --sway: 2.6s;"><i></i></span>
+            <span style="--x: 14%; --size: 6px; --dur: 12s; --delay: -6s; --drift: -20px; --sway: 3.4s;"><i></i></span>
+            <span style="--x: 22%; --size: 12px; --dur: 10s; --delay: -3s; --drift: 40px; --sway: 2.9s;"><i></i></span>
+            <span style="--x: 29%; --size: 6px; --dur: 8s; --delay: -5s; --drift: -35px; --sway: 2.2s;"><i></i></span>
+            <span style="--x: 37%; --size: 10px; --dur: 13s; --delay: -9s; --drift: 25px; --sway: 3.8s;"><i></i></span>
+            <span style="--x: 45%; --size: 8px; --dur: 9s; --delay: -2s; --drift: -15px; --sway: 2.5s;"><i></i></span>
+            <span style="--x: 53%; --size: 14px; --dur: 14s; --delay: -11s; --drift: 45px; --sway: 4.2s;"><i></i></span>
+            <span style="--x: 60%; --size: 6px; --dur: 7s; --delay: -4s; --drift: -25px; --sway: 2.1s;"><i></i></span>
+            <span style="--x: 67%; --size: 10px; --dur: 11s; --delay: -8s; --drift: 20px; --sway: 3.1s;"><i></i></span>
+            <span style="--x: 74%; --size: 8px; --dur: 10s; --delay: -7s; --drift: -40px; --sway: 2.7s;"><i></i></span>
+            <span style="--x: 81%; --size: 13px; --dur: 12s; --delay: -10s; --drift: 15px; --sway: 3.6s;"><i></i></span>
+            <span style="--x: 88%; --size: 6px; --dur: 15s; --delay: -13s; --drift: 35px; --sway: 2.4s;"><i></i></span>
+            <span style="--x: 93%; --size: 9px; --dur: 16s; --delay: -14s; --drift: -30px; --sway: 3.9s;"><i></i></span>
+            <span style="--x: 33%; --size: 6px; --dur: 13s; --delay: -12s; --drift: 10px; --sway: 2.3s;"><i></i></span>
+            <span style="--x: 70%; --size: 8px; --dur: 9s; --delay: -15s; --drift: -10px; --sway: 3.3s;"><i></i></span>
+            <span style="--x: 18%; --size: 9px; --dur: 11s; --delay: -16s; --drift: 20px; --sway: 2.8s;"><i></i></span>
+        </div>
+    </div>
+</section>

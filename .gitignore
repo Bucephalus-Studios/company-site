@@ -1,0 +1,9 @@
+# Local Jekyll builds (GitHub Pages builds its own copy)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Gems installed into the project by `bundle install`
+vendor/
+.bundle/

@@ -1,0 +1,2453 @@
+/* ===== Site header =========================================================
+   A stone lintel in the spirit of a classic RPG login screen, with a burning torch at
+   each end: the studio's medallion and name, the menu, then the Ko-fi and newsletter
+   buttons. The stone (assets/images/theme/stone-slab.webp) is one solid slab, like the
+   panels of an old RPG login screen: soft mottling and faint cracks, generated for this
+   site and pre-lit to look like 2000s pre-rendered game art. Its shape comes from a
+   chunky bevel. Light comes from the upper left, so highlights sit on top/left edges
+   and shadows on bottom/right.
+   Wide screens: one row. Medium: the menu drops to a second row. Phones: stacked. */
+.siteNavBar
+{
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand menu actions";
+    align-items: center;
+    gap: 6px 24px;
+    /* The torches' firelight spills past the window's edges; clip it sideways so the
+       page doesn't grow a horizontal scrollbar. */
+    overflow-x: clip;
+    position: relative;
+    padding: 10px 64px;   /* room for a torch at each end */
+    background:
+        /* the slab's face turns slightly away from the light toward the bottom */
+        linear-gradient(to bottom, transparent 30%, rgba(0, 0, 0, 0.35) 100%),
+        /* dimmed so the menu text reads clearly */
+        linear-gradient(rgba(12, 9, 8, 0.38), rgba(12, 9, 8, 0.38)),
+        url("../images/theme/stone-slab.webp") 0 0 / 512px;
+    border-bottom: 2px solid #0c0908;
+    box-shadow:
+        /* bevel: a lit top edge and a shadowed bottom edge */
+        inset 0 3px 0 rgba(255, 245, 225, 0.22),
+        inset 0 5px 2px rgba(255, 245, 225, 0.06),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.5),
+        0 6px 14px rgba(0, 0, 0, 0.7);
+}
+
+.siteBrand
+{
+    grid-area: brand;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+/* The studio's emblem, hung on the stone */
+.siteBrandEmblem
+{
+    flex: none;
+    display: block;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.8));
+    transition: filter 0.3s;
+}
+
+/* The studio name, chiselled into the slab: pale stone where the cut is fresh, a shadow
+   along the top of each letter (where the cut falls away from the light) and a faint lit
+   lip below. Hovering it catches the torchlight. */
+.siteBrandName
+{
+    font-family: var(--font-terminal);
+    font-weight: 700;
+    font-size: 27px;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: #e2d9c9;
+    text-shadow:
+        0 -1px 0 rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 245, 225, 0.18),
+        0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.siteBrand:hover .siteBrandName,
+.siteBrand:focus-visible .siteBrandName
+{
+    color: #ffd59a;
+    text-shadow:
+        0 -1px 0 rgba(0, 0, 0, 0.85),
+        0 0 8px rgba(255, 140, 40, 0.85),
+        0 0 18px rgba(255, 110, 30, 0.45);
+}
+
+.siteBrand:hover .siteBrandEmblem,
+.siteBrand:focus-visible .siteBrandEmblem
+{
+    filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.8)) brightness(1.12);
+}
+
+.siteNav
+{
+    grid-area: menu;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+
+/* ===== Rune stones ==========================================================
+   Each menu item is a small tablet raised from the slab, with a rune and its name cut
+   into it. Touching a stone (hover or keyboard focus) wakes its rune, and each
+   rune casts its own spell, set by data-magic in _data/navigation.yml:
+     blood   the letters fill with blood, which drips from the stone (CultGame)
+     storm   lightning crackles around the stone and the rune strobes (Software)
+     dawn    rays of golden light break out behind the rune          (About)
+     wisp    a teal spirit-flame flickers and a ripple spreads       (Contact)
+   Pressing a stone makes the rune flare. The page you're on has its stone pressed in and its
+   rune softly lit. Visitors who ask for less motion get the glow without the movement. */
+.runeStone
+{
+    --magic: #ffcf5a;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 14px 6px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    background:
+        /* dark stone, so the pale cuts read at 4.9:1 or better even on the slab's lightest
+           patches (dark letters on light stone fell to 3:1 on its darkest) */
+        linear-gradient(rgba(12, 9, 8, 0.52), rgba(12, 9, 8, 0.52)),
+        url("../images/theme/stone-slab.webp") 37% 61% / 512px;
+    box-shadow:
+        inset 1px 1px 0 rgba(255, 245, 225, 0.28),   /* lit upper-left edge */
+        inset -1px -2px 0 rgba(0, 0, 0, 0.55),        /* shaded lower-right edge */
+        0 0 0 1px #0c0908,
+        2px 3px 4px rgba(0, 0, 0, 0.6);
+    isolation: isolate;   /* so effects can sit behind the rune but still on the stone */
+    transition: box-shadow 0.25s, transform 0.1s;
+}
+
+.runeStone[data-magic="blood"]  { --magic: #ff3b2f; }
+.runeStone[data-magic="storm"]  { --magic: #4aa8ff; }
+.runeStone[data-magic="dawn"]   { --magic: #ffcf5a; }
+.runeStone[data-magic="wisp"]   { --magic: #3ff0c8; }
+
+/* The name, chiselled into the stone like the studio name: pale where the cut is fresh, a
+   shadow along the top of each letter and a faint lit lip below. When the stone wakes, the
+   letters fill with its light. */
+.runeLabel
+{
+    font-family: var(--font-terminal);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    color: #ddd3c2;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 245, 225, 0.14);
+    transition: color 0.25s, text-shadow 0.25s;
+}
+
+/* The rune, chiselled the same way */
+.runeGlyph
+{
+    position: relative;
+    display: inline-block;
+    width: 1em;
+    font-family: "Noto Sans Runic", sans-serif;
+    font-size: 22px;
+    line-height: 1;
+    text-align: center;
+    color: #ddd3c2;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 245, 225, 0.14);
+    transition: color 0.25s, text-shadow 0.25s;
+}
+
+/* Particles and ripples are drawn on the rune's ::before/::after, hidden until woken */
+.runeGlyph::before,
+.runeGlyph::after
+{
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* --- Waking a stone ---------------------------------------------------------- */
+.runeStone:hover,
+.runeStone:focus-visible
+{
+    outline: none;
+    box-shadow:
+        inset 1px 1px 0 rgba(255, 245, 225, 0.28),
+        inset -1px -2px 0 rgba(0, 0, 0, 0.55),
+        0 0 0 1px #0c0908,
+        2px 3px 4px rgba(0, 0, 0, 0.6),
+        0 0 12px -2px var(--magic);
+}
+
+.runeStone:hover .runeGlyph,
+.runeStone:focus-visible .runeGlyph
+{
+    color: var(--magic);
+    text-shadow: 0 0 4px var(--magic), 0 0 12px var(--magic), 0 0 2px #fff;
+}
+
+.runeStone:hover .runeLabel,
+.runeStone:focus-visible .runeLabel
+{
+    color: color-mix(in srgb, var(--magic) 55%, #fff);
+    text-shadow: 0 0 4px var(--magic), 0 0 10px var(--magic), 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Keyboard focus also gets a clear ring, in the stone's colour */
+.runeStone:focus-visible
+{
+    outline: 2px solid var(--magic);
+    outline-offset: 3px;
+}
+
+/* Pressing: the rune flares and the stone gives a little */
+.runeStone:active
+{
+    transform: translateY(1px);
+}
+
+.runeStone:active .runeGlyph
+{
+    color: #fff;
+    text-shadow: 0 0 6px #fff, 0 0 14px var(--magic), 0 0 28px var(--magic);
+}
+
+/* The page you're on: its stone pressed into the slab, its rune softly lit */
+.runeStone[aria-current="page"]
+{
+    box-shadow:
+        inset 2px 2px 4px rgba(0, 0, 0, 0.7),
+        inset -1px -1px 0 rgba(255, 245, 225, 0.18),
+        0 0 0 1px #0c0908;
+}
+
+.runeStone[aria-current="page"] .runeLabel
+{
+    color: color-mix(in srgb, var(--magic) 80%, #fff);
+    text-shadow: 0 0 5px color-mix(in srgb, var(--magic) 70%, transparent), 0 1px 0 rgba(0, 0, 0, 0.7);
+}
+
+.runeStone[aria-current="page"] .runeGlyph
+{
+    color: color-mix(in srgb, var(--magic) 75%, #000);
+    text-shadow: 0 0 6px color-mix(in srgb, var(--magic) 60%, transparent);
+}
+
+/* --- blood: embers rise from the sigil --------------------------------------- */
+.runeStone[data-magic="blood"] .runeGlyph::before,
+.runeStone[data-magic="blood"] .runeGlyph::after
+{
+    left: -4px;
+    right: -4px;
+    bottom: 40%;
+    height: 34px;
+    background:
+        radial-gradient(circle 1.5px, #ffd27a, #ff5a1f 60%, transparent) 20% 100% / 6px 6px no-repeat,
+        radial-gradient(circle 1.2px, #ffb24a, #ff3b2f 60%, transparent) 70% 100% / 6px 6px no-repeat,
+        radial-gradient(circle 1px, #ffe0a0, #ff6a2a 60%, transparent) 45% 100% / 6px 6px no-repeat;
+}
+
+.runeStone[data-magic="blood"] .runeGlyph::after
+{
+    transform: scaleX(-1);
+}
+
+.runeStone[data-magic="blood"]:is(:hover, :focus-visible) .runeGlyph::before
+{
+    animation: runeEmbers 1.1s ease-out infinite;
+}
+
+.runeStone[data-magic="blood"]:is(:hover, :focus-visible) .runeGlyph::after
+{
+    animation: runeEmbers 1.1s ease-out 0.55s infinite;
+}
+
+@keyframes runeEmbers
+{
+    0%   { opacity: 0; transform: translateY(6px); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-26px); }
+}
+
+/* While the CultGame stone is awake, its carved letters fill with blood from the top down
+   and blood comes over the stone's lower lip in five places (the empty <i>s in .runeDrips,
+   added by header.html): each swells into a bead, runs to its own length and sheds drops.
+   The drips are drawn through the SVG "goo" filter in header.html (#bloodGoo: a blur, then a
+   sharp alpha cut, then a wet highlight; the css-tricks "Gooey Effect" technique), so beads,
+   drips and drops merge like liquid and each drop pulls a neck before it lets go. Leaving the
+   stone drains the letters and fades the blood away. */
+.runeStone[data-magic="blood"] .runeLabel
+{
+    background: linear-gradient(to bottom, #ff3a3a 0 50%, transparent 50%) 0 100% / 100% 200% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: background-position 1.1s ease-in, color 0.3s, text-shadow 0.3s;
+}
+
+.runeStone[data-magic="blood"]:is(:hover, :focus-visible) .runeLabel
+{
+    color: transparent;
+    background-position: 0 0;
+    text-shadow: 0 0 6px rgba(255, 40, 40, 0.55), 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.runeStone[data-magic="blood"]:is(:hover, :focus-visible) .runeGlyph
+{
+    color: #d0101e;
+    text-shadow: 0 0 6px #ff2020, 0 0 14px #a00010;
+}
+
+.runeDrips
+{
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: calc(100% - 4px);
+    height: 44px;       /* room for the filter to draw the falling drops in */
+    pointer-events: none;
+    z-index: 2;
+    filter: url(#bloodGoo);
+}
+
+.runeDrips i
+{
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--w, 5px);
+    margin-left: calc(var(--w, 5px) / -2);
+    height: var(--len);   /* full length at rest (hidden), so leaving fades them out whole */
+    border-radius: 0 0 4px 4px;
+    background: #9e0012;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* the bead where the blood wells over the lip, swelling first */
+.runeDrips i::before
+{
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -1px;
+    width: 11px;
+    height: 6px;
+    margin-left: -5.5px;
+    border-radius: 50%;
+    background: #9e0012;
+    transform: scale(0);
+    transition: transform 0.35s;
+}
+
+/* the drop: gathers at the tip, stretches, then falls away */
+.runeDrips i::after
+{
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: #9e0012;
+    opacity: 0;
+}
+
+.runeDrips i:nth-child(1) { --x: 12%; --len: 9px;  --delay: 0s; }
+.runeDrips i:nth-child(2) { --x: 30%; --len: 18px; --delay: 0.3s;  --w: 6px; }
+.runeDrips i:nth-child(3) { --x: 55%; --len: 6px;  --delay: 0.65s; --w: 4px; }
+.runeDrips i:nth-child(4) { --x: 73%; --len: 14px; --delay: 0.15s; }
+.runeDrips i:nth-child(5) { --x: 90%; --len: 8px;  --delay: 0.5s;  --w: 4px; }
+
+.runeStone:is(:hover, :focus-visible) .runeDrips i
+{
+    opacity: 1;
+    animation: bloodRun 1.8s cubic-bezier(0.35, 0.6, 0.4, 1) var(--delay) both;
+}
+
+.runeStone:is(:hover, :focus-visible) .runeDrips i::before
+{
+    transform: scale(1);
+    transition-delay: var(--delay);
+}
+
+.runeStone:is(:hover, :focus-visible) .runeDrips i::after
+{
+    animation: bloodDrop 1.6s ease-in calc(var(--delay) + 1.5s) infinite;
+}
+
+@keyframes bloodRun
+{
+    from { height: 0; }
+    to   { height: var(--len); }
+}
+
+@keyframes bloodDrop
+{
+    0%   { opacity: 1; transform: translateY(-3px) scale(0.4); }
+    45%  { opacity: 1; transform: translateY(0) scale(1); }
+    60%  { opacity: 1; transform: translateY(5px) scaleY(1.2); }   /* the goo draws the neck */
+    100% { opacity: 0; transform: translateY(30px) scale(0.7); }
+}
+
+/* --- storm: lightning crackles around the stone ------------------------------
+   A thin outline around the stone, drawn through the SVG filter #stormArc in header.html,
+   which shakes it into a jagged arc and re-rolls the jaggedness several times a second.
+   The arc flickers on and off, and the rune strobes like a struck bulb. */
+.runeStone[data-magic="storm"]::after
+{
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 1.5px solid #d6ecff;
+    border-radius: 6px;
+    pointer-events: none;
+    opacity: 0;
+    filter: url(#stormArc) drop-shadow(0 0 2px #4aa8ff) drop-shadow(0 0 5px #2a6cff);
+}
+
+.runeStone[data-magic="storm"]:is(:hover, :focus-visible)::after
+{
+    animation: stormFlicker 0.7s steps(1, end) infinite;
+}
+
+.runeStone[data-magic="storm"]:is(:hover, :focus-visible) .runeGlyph
+{
+    color: #eaf5ff;
+    text-shadow: 0 0 3px #fff, 0 0 8px #4aa8ff, 0 0 16px #2a6cff;
+    animation: stormStrobe 0.7s steps(1, end) infinite;
+}
+
+@keyframes stormFlicker
+{
+    0%   { opacity: 1; }
+    12%  { opacity: 0.25; }
+    18%  { opacity: 1; }
+    46%  { opacity: 0; }
+    52%  { opacity: 0.9; }
+    80%  { opacity: 0.4; }
+    86%  { opacity: 1; }
+}
+
+@keyframes stormStrobe
+{
+    0%   { opacity: 1; }
+    12%  { opacity: 0.6; }
+    18%  { opacity: 1; }
+    46%  { opacity: 0.75; }
+    52%  { opacity: 1; }
+}
+
+/* --- dawn: rays of golden light break out behind the rune ----------------------
+   A fan of rays on the rune's ::before, faded out towards its edge, grows out from behind
+   the rune and slowly turns; a warm core glows on ::after. */
+.runeStone[data-magic="dawn"] .runeGlyph::before
+{
+    inset: -16px;
+    z-index: -1;
+    border-radius: 50%;
+    background: repeating-conic-gradient(rgba(255, 214, 110, 0.8) 0 7deg, transparent 7deg 22.5deg);
+    -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+    mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+    scale: 0.3;
+    transition: opacity 0.4s, scale 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+}
+
+.runeStone[data-magic="dawn"] .runeGlyph::after
+{
+    inset: -4px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 220, 130, 0.55), transparent 70%);
+    transition: opacity 0.4s;
+}
+
+.runeStone[data-magic="dawn"]:is(:hover, :focus-visible) .runeGlyph::before
+{
+    opacity: 1;
+    scale: 1;
+    animation: dawnTurn 9s linear infinite;
+}
+
+.runeStone[data-magic="dawn"]:is(:hover, :focus-visible) .runeGlyph::after
+{
+    opacity: 1;
+}
+
+@keyframes dawnTurn
+{
+    to { rotate: 1turn; }
+}
+
+/* --- wisp: a flickering spirit-flame and a spreading ripple ---------------------- */
+.runeStone[data-magic="wisp"]:is(:hover, :focus-visible) .runeGlyph
+{
+    animation: runeWisp 0.9s steps(1, end) infinite;
+}
+
+@keyframes runeWisp
+{
+    0%   { opacity: 1; }
+    23%  { opacity: 0.7; }
+    31%  { opacity: 1; }
+    58%  { opacity: 0.85; }
+    64%  { opacity: 1; }
+}
+
+.runeStone[data-magic="wisp"] .runeGlyph::before
+{
+    left: 50%;
+    top: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 1.5px solid #3ff0c8;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #3ff0c8;
+}
+
+.runeStone[data-magic="wisp"]:is(:hover, :focus-visible) .runeGlyph::before
+{
+    animation: runeRipple 1.3s ease-out infinite;
+}
+
+@keyframes runeRipple
+{
+    0%   { opacity: 0.9; transform: scale(0.3); }
+    100% { opacity: 0; transform: scale(1.6); }
+}
+
+.siteNavActions
+{
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* ===== Ko-fi and newsletter buttons ==========================================
+   Made of something other than the rune stones, since they're things to do rather than
+   places to go. Ko-fi is a gold coin stamped with its cup, on a dark plate: hovering flips
+   the coin and a glint runs across it. The newsletter is a parchment letter closed with a
+   red wax seal: hovering lifts the letter, and the seal presses in and glows. The
+   newsletter button is also used on the CultGame page. */
+.kofiButton,
+.subscribeButton
+{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 16px 0 7px;
+    border: 0;
+    border-radius: 6px;
+    font-family: var(--font-terminal);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.3s, color 0.3s;
+}
+
+.kofiButton:active,
+.subscribeButton:active
+{
+    transform: translateY(1px);
+}
+
+.kofiButton:focus-visible,
+.subscribeButton:focus-visible
+{
+    outline: 2px solid #ffd27a;
+    outline-offset: 3px;
+}
+
+/* Ko-fi: the dark plate and its gold coin */
+.kofiButton
+{
+    background: linear-gradient(#2a211a, #17110d);
+    color: #f1d595;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 220, 150, 0.25),
+        0 0 0 1px #6b4f22,
+        0 0 0 2px #0c0908,
+        2px 3px 5px rgba(0, 0, 0, 0.6);
+}
+
+.kofiButton:hover,
+.kofiButton:focus-visible
+{
+    color: #ffe6ae;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 220, 150, 0.25),
+        0 0 0 1px #c7973a,
+        0 0 0 2px #0c0908,
+        0 0 14px rgba(255, 190, 80, 0.45);
+}
+
+.ctaCoin
+{
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(circle at 35% 30%, #fff1b8, #e3b44f 45%, #a8741f 80%, #6b4a12);
+    box-shadow: inset 0 0 0 2px #c08a2a, inset 0 0 0 3px #7a5414, 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.ctaCoin img
+{
+    width: 20px;
+    height: auto;
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+}
+
+/* the glint */
+.ctaCoin::after
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
+    translate: -120% 0;
+}
+
+.kofiButton:is(:hover, :focus-visible) .ctaCoin
+{
+    animation: coinFlip 0.8s ease-out;
+}
+
+.kofiButton:is(:hover, :focus-visible) .ctaCoin::after
+{
+    animation: coinGlint 1.6s ease-in-out 0.5s infinite;
+}
+
+@keyframes coinFlip
+{
+    from { transform: rotateY(0); }
+    to   { transform: rotateY(360deg); }
+}
+
+@keyframes coinGlint
+{
+    0%        { translate: -120% 0; }
+    45%, 100% { translate: 120% 0; }
+}
+
+/* Newsletter: the parchment letter and its wax seal */
+.subscribeButton
+{
+    background: linear-gradient(175deg, #f0e2bd, #dcc690 70%, #c9ae72);
+    color: #3a2414;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -2px 3px rgba(120, 80, 30, 0.35),
+        0 0 0 1px #6e5224,
+        0 0 0 2px #0c0908,
+        2px 3px 5px rgba(0, 0, 0, 0.6);
+}
+
+.subscribeButton:hover,
+.subscribeButton:focus-visible
+{
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -2px 3px rgba(120, 80, 30, 0.35),
+        0 0 0 1px #8a6a30,
+        0 0 0 2px #0c0908,
+        0 0 14px rgba(255, 80, 60, 0.45);
+}
+
+.ctaSeal
+{
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;   /* a little uneven, like poured wax */
+    background: radial-gradient(circle at 40% 35%, #e8473f, #b3141b 55%, #7c0710);
+    box-shadow:
+        inset 0 0 0 3px rgba(80, 0, 5, 0.45),
+        inset 0 0 0 5px rgba(255, 120, 110, 0.18),
+        0 1px 2px rgba(0, 0, 0, 0.5);
+    color: #f7c9b8;
+    font-size: 17px;
+    text-shadow: 0 1px 0 rgba(60, 0, 0, 0.8);
+    transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.subscribeButton:is(:hover, :focus-visible) .ctaSeal
+{
+    transform: scale(0.92);
+    box-shadow:
+        inset 0 0 0 3px rgba(80, 0, 5, 0.55),
+        inset 0 0 6px rgba(0, 0, 0, 0.4),
+        0 0 10px #ff3b2f;
+}
+
+/* Medium screens: brand and buttons on top, the menu on a row of its own */
+@media (max-width: 1399.98px)
+{
+    .siteNavBar
+    {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "brand actions"
+            "menu  menu";
+    }
+
+}
+
+/* Phones: everything stacked and centred */
+@media (max-width: 767.98px)
+{
+    .siteNavBar
+    {
+        grid-template-columns: 1fr;
+        grid-template-areas: "brand" "menu" "actions";
+        justify-items: center;
+        padding: 10px 44px 14px;
+    }
+
+    .siteBrandEmblem
+    {
+        width: 46px;
+        height: 46px;
+    }
+
+    .siteBrandName
+    {
+        font-size: 20px;
+    }
+
+    .siteNav
+    {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .runeStone
+    {
+        padding: 5px 10px 5px 8px;
+        gap: 7px;
+    }
+
+    .runeLabel
+    {
+        font-size: 16px;
+    }
+
+    .siteNavActions
+    {
+        justify-content: center;
+    }
+}
+
+
+/* ===== Wall torches ========================================================
+   Bookends for the header (and later the footer): _includes/torch.html. The flame is a
+   strip of 66 frames (assets/images/theme/torch-flame.webp, CC0 "PS1 Fire" by limphands,
+   cropped and looped) stepped through by CSS; the torch (torch.svg) is drawn over the
+   base of the flame so the fire rises out of its cup. A warm light flickers on the wall
+   around each one. The right-hand torch runs half a loop behind the left, so the two
+   never flicker in step. */
+.siteTorch
+{
+    --flame-frames: 66;
+    --flame-width: 35px;
+    --flame-height: 58px;
+    position: absolute;
+    bottom: 6px;
+    width: 30px;
+    height: 84px;
+    pointer-events: none;
+}
+
+.siteTorch-left  { left: 18px; }
+.siteTorch-right { right: 18px; }
+
+/* Firelight on the wall around the torch */
+.siteTorch::before
+{
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    width: 150px;
+    height: 150px;
+    margin: -75px 0 0 -75px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 140, 40, 0.28), rgba(255, 90, 20, 0.1) 40%, transparent 70%);
+    animation: torchLight 1.9s ease-in-out infinite alternate;
+}
+
+.siteTorchFlame
+{
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    width: var(--flame-width);
+    height: var(--flame-height);
+    margin-left: calc(var(--flame-width) / -2);
+    background: url("../images/theme/torch-flame.webp") 0 0 / calc(var(--flame-width) * var(--flame-frames)) 100% no-repeat;
+    animation: torchFlame 4.4s steps(var(--flame-frames)) infinite;
+}
+
+.siteTorchBody
+{
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 30px;
+    height: 34px;
+}
+
+.siteTorch-right .siteTorchFlame,
+.siteTorch-right::before
+{
+    animation-delay: -2.2s;
+}
+
+@keyframes torchFlame
+{
+    to { background-position: calc(var(--flame-width) * var(--flame-frames) * -1) 0; }
+}
+
+@keyframes torchLight
+{
+    0%   { opacity: 0.75; transform: scale(0.96); }
+    35%  { opacity: 1;    transform: scale(1.03); }
+    60%  { opacity: 0.85; transform: scale(0.99); }
+    100% { opacity: 0.95; transform: scale(1.02); }
+}
+
+/* Phones: the bar is taller, so hang the torches near its top corners */
+@media (max-width: 767.98px)
+{
+    .siteTorch
+    {
+        top: 0;
+        bottom: auto;
+    }
+
+    .siteTorch-left  { left: 4px; }
+    .siteTorch-right { right: 4px; }
+}
+
+
+/* Store buttons (_includes/store-buttons.html): each in its store's own colours, so
+   they're recognised at a glance, in the shape and lettering of the site's other buttons */
+.storeButtons
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.storeButtonsStart
+{
+    justify-content: flex-start;
+}
+
+.storeButton
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 140px;
+    height: 50px;
+    padding: 0 22px;
+    border-radius: 6px;
+    font-family: var(--font-terminal);
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 0 0 1px rgba(0, 0, 0, 0.6),
+        2px 3px 5px rgba(0, 0, 0, 0.6);
+    transition: filter 0.4s, transform 0.1s;
+}
+
+.storeButton:active
+{
+    transform: translateY(1px);
+}
+
+.storeIcon
+{
+    width: 1.1em;
+    height: 1.1em;
+}
+
+.steamButton
+{
+    color: #c7d5e0;
+    background: linear-gradient(to right, #2a475e, #1b2838);
+}
+
+.steamButton:hover,
+.steamButton:focus-visible
+{
+    color: #ffffff;
+    filter: drop-shadow(0 0 0.75rem #66c0f4);
+}
+
+.itchButton
+{
+    color: #ffffff;
+    background: linear-gradient(to right, #FF5C5C, #FF2449);
+}
+
+.itchButton:hover,
+.itchButton:focus-visible
+{
+    color: #ffffff;
+    filter: drop-shadow(0 0 0.75rem crimson);
+}
+
+
+/* The terminal colours CultGame itself uses (the game's yellow and red) */
+.consoleYellow
+{
+    color : #ffff55;
+}
+
+.consoleRed
+{
+    color : #AA0000;
+}
+
+
+/* Software page: one section per category, each a row of cards that wraps */
+.softwarePage
+{
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.softwareCategory
+{
+    margin-top: 50px;
+}
+
+.softwareCategoryHeader
+{
+    margin-bottom: 24px;
+}
+
+/* Cards keep one width; a row that isn't full sits in the middle */
+.softwareCardGrid
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 350px));
+    justify-content: center;
+    gap: 22px;
+}
+
+.softwareOutro
+{
+    margin-top: 44px;
+    text-align: center;
+}
+
+/* Product cards (_includes/product-card.html): one look for every kind of product, on a
+   stone panel */
+.productCard
+{
+    display: flex;
+    flex-direction: column;
+    padding: 20px 22px;
+    text-align: left;
+    transition: box-shadow 0.3s;
+}
+
+.productCard:hover,
+.productCard:focus-within
+{
+    box-shadow:
+        inset 0 1px 0 rgba(255, 245, 225, 0.08),
+        0 0 0 1px #8a6a30,
+        0 0 16px rgba(255, 170, 70, 0.25),
+        0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* The name gets the whole first line when it needs it, and the badges drop below;
+   a name only breaks mid-word if it's longer than the card is wide */
+.productCardTop
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 6px;
+}
+
+.productCard h3
+{
+    margin: 0;
+    font-size: 25px;
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.productCard h3 a
+{
+    color: var(--heading);
+    text-decoration: none;
+}
+
+.productCard h3 a:hover,
+.productCard h3 a:focus-visible
+{
+    color: var(--link-hover);
+    text-shadow: 0 0 10px rgba(255, 170, 70, 0.5);
+}
+
+.productCardBadges
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.productCardBadges .bi
+{
+    color: #c9a25a;
+}
+
+/* Optional picture at the top of a card (e.g. a game's capsule art) */
+.productCardImage
+{
+    width: 100%;
+    border-radius: 5px;
+    margin-bottom: 14px;
+}
+
+/* Badge images, e.g. the shields.io PyPI version badge */
+.productBadgeImage
+{
+    height: 20px;
+}
+
+.productCardDescription
+{
+    flex-grow: 1;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+.productCardMissing
+{
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Install command, e.g. "$ pipx install gship" */
+.productCardInstall
+{
+    display: block;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    background: #0d0a09;
+    color: #55ff55;
+    font-size: 15px;
+}
+
+.productCardMeta
+{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.productCardMetaLabel
+{
+    color: var(--text-muted);
+}
+
+.productCardButtons
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+
+/* itch.io buy/download widget (_includes/itch-widget.html) */
+.itchWidget
+{
+    margin: 16px auto 0;
+}
+
+.itchWidget iframe
+{
+    max-width: 100%;
+}
+
+
+/* Newsletter signup (Mailchimp embed, restyled to match the site) */
+.newsletterModal
+{
+    background: #191413;
+    color: #c2c2c2;
+    border: 2px solid #555555;
+}
+
+.newsletterModal .modal-header,
+.newsletterModal .modal-footer
+{
+    border-color: #555555;
+}
+
+.newsletterModal .modal-title
+{
+    font-family: var(--font-terminal);
+    font-weight: 700;
+    font-size: 24px;
+    color: #e2d9c9;
+}
+
+#mc_embed_signup
+{
+    background: transparent;
+    color: #c2c2c2;
+    font-family: inherit;
+    clear: left;
+    width: 100%;
+}
+
+#mc_embed_signup form
+{
+    padding: 0;
+}
+
+#mc_embed_signup .mc-field-group
+{
+    width: 100%;
+}
+
+#mc_embed_signup .mc-field-group input
+{
+    background: #2b2321;
+    color: #ffffff;
+    border: 1px solid #777;
+}
+
+/* With only one field, the "* indicates required" note and asterisk are noise: hidden
+   here rather than edited out of Mailchimp's snippet. The email field and the button
+   share a row. */
+#mc_embed_signup .indicates-required,
+#mc_embed_signup .asterisk
+{
+    display: none;
+}
+
+#mc_embed_signup_scroll
+{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0 12px;
+}
+
+#mc_embed_signup_scroll > *
+{
+    grid-column: 1 / -1;
+}
+
+#mc_embed_signup_scroll > .mc-field-group
+{
+    grid-row: 2;
+    grid-column: 1;
+}
+
+#mc_embed_signup_scroll > .optionalParent
+{
+    grid-row: 2;
+    grid-column: 2;
+}
+
+/* Mailchimp's empty helper-text box shows as a white strip under the field */
+#mc_embed_signup .helper_text:empty
+{
+    display: none;
+}
+
+#mc_embed_signup .mc-field-group,
+#mc_embed_signup .optionalParent .foot
+{
+    padding-bottom: 0;
+    margin: 0;
+}
+
+/* the submit button: parchment, like the button that opened the form */
+#mc_embed_signup .button
+{
+    height: 40px;
+    margin: 0;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 6px;
+    background: linear-gradient(175deg, #f0e2bd, #dcc690 70%, #c9ae72);
+    color: #3a2414;
+    font-family: var(--font-terminal);
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 0 1px #6e5224;
+}
+
+#mc_embed_signup .button:hover,
+#mc_embed_signup .button:focus-visible
+{
+    background: linear-gradient(175deg, #f6ead0, #e3cf9e 70%, #d2b880);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 0 1px #8a6a30, 0 0 12px rgba(255, 80, 60, 0.45);
+}
+
+#mc_embed_signup div.mce_inline_error
+{
+    background-color: #AA0000 !important;
+    color: #ffffff !important;
+}
+
+#mc_embed_signup #mce-success-response
+{
+    color: #55ff55;
+}
+
+.newsletterPitch
+{
+    margin-bottom: 10px;
+}
+
+/* Inline newsletter call-to-action (CultGame page), on a stone panel */
+.newsletterCallout
+{
+    padding: 28px 24px 32px;
+    text-align: center;
+}
+
+.newsletterCallout .sectionTitle
+{
+    margin-top: 0;
+}
+
+
+/* ===== Page content: shared by every page ==================================
+   Colours, headings, links, buttons, panels and widths, so every page reads as part of
+   one site. Everything is set in Ubuntu Mono, the look of the terminal CultGame runs in:
+   body text regular, and headings, buttons and labels (the header and footer's too) in
+   bold. */
+:root
+{
+    --page: #191413;
+    --text: #cdc5b8;
+    --text-muted: #9c9284;
+    --heading: #e8dfcf;
+    --link: #f0b45a;          /* torchlit gold: 8.9:1 on the page */
+    --link-hover: #ffd59a;
+    --font-terminal: "Ubuntu Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+body
+{
+    font-family: "Ubuntu Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 18px;
+    background: var(--page);
+    color: var(--text);
+    /* On a short page the footer still sits at the bottom of the window */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body > #view
+{
+    flex-grow: 1;
+    width: 100%;   /* a flex item with auto side margins would otherwise shrink to its content */
+}
+
+/* Headings (low specificity, so a page's own heading class can override it) */
+:where(#view) :is(h1, h2, h3, h4)
+{
+    font-family: var(--font-terminal);
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: 0.01em;
+}
+
+/* A page's title, with a small gold ornament under it */
+.pageTitle
+{
+    margin: 46px 0 22px;
+    font-size: clamp(38px, 4.4vw, 52px);
+    text-align: center;
+    text-shadow: 0 0 22px rgba(255, 140, 50, 0.25), 0 2px 3px #000;
+}
+
+.pageTitle::after,
+.sectionTitle::after
+{
+    content: "";
+    display: block;
+    width: 220px;
+    height: 12px;
+    margin: 10px auto 0;
+    background:
+        radial-gradient(circle, #f0b45a 0 2.5px, transparent 3px) center / 12px 12px no-repeat,
+        linear-gradient(90deg, transparent, #8a6a3a 30%, #8a6a3a 70%, transparent) center / 100% 1px no-repeat;
+}
+
+/* A section's title: the same ornament, smaller */
+.sectionTitle
+{
+    margin: 0 0 14px;
+    font-size: 34px;
+    text-align: center;
+}
+
+.sectionTitle::after
+{
+    width: 160px;
+    margin-top: 6px;
+}
+
+.sectionSubtitle
+{
+    margin: 0 auto;
+    max-width: 720px;
+    text-align: center;
+}
+
+.sectionCount
+{
+    color: var(--text-muted);
+}
+
+/* Opening paragraphs under a page title */
+.pageIntro
+{
+    max-width: 760px;
+    margin: 0 auto 10px;
+}
+
+/* Links in running text: torchlit gold, brighter on hover */
+:where(#view) a:not([class]),
+.cultgameMoreLink
+{
+    color: var(--link);
+    text-decoration-color: rgba(240, 180, 90, 0.45);
+    text-underline-offset: 3px;
+    transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+:where(#view) a:not([class]):hover,
+:where(#view) a:not([class]):focus-visible,
+.cultgameMoreLink:hover,
+.cultgameMoreLink:focus-visible
+{
+    color: var(--link-hover);
+    text-decoration-color: currentColor;
+}
+
+/* Two page widths: one for reading, one for grids of cards and wide layouts */
+.pageReading
+{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.pageWide,
+.container.pageWide
+{
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* A dark stone panel, cut from the header's slab: cards, callouts, the fact sheet */
+.stonePanel
+{
+    border-radius: 6px;
+    background:
+        linear-gradient(rgba(25, 20, 19, 0.86), rgba(25, 20, 19, 0.86)),
+        url("../images/theme/stone-slab.webp") 0 0 / 512px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 245, 225, 0.08),
+        0 0 0 1px #0c0908,
+        0 0 0 2px #3b322c,
+        0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* Buttons: a dark plate with gold lettering, like the header's Ko-fi button.
+   siteButtonSmall is for cards; siteButtonQuiet, in grey stone, is for a second action
+   next to a main one. Store buttons (above) keep their stores' colours. */
+.siteButton
+{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 6px 22px;
+    border: 0;
+    border-radius: 6px;
+    font-family: var(--font-terminal);
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: #f1d595;
+    text-decoration: none;
+    background: linear-gradient(#2a211a, #17110d);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 220, 150, 0.25),
+        0 0 0 1px #6b4f22,
+        0 0 0 2px #0c0908,
+        2px 3px 5px rgba(0, 0, 0, 0.6);
+    transition: color 0.25s, box-shadow 0.3s, transform 0.1s;
+}
+
+.siteButton:hover,
+.siteButton:focus-visible
+{
+    color: #ffe6ae;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 220, 150, 0.25),
+        0 0 0 1px #c7973a,
+        0 0 0 2px #0c0908,
+        0 0 14px rgba(255, 190, 80, 0.45);
+}
+
+.siteButton:focus-visible
+{
+    outline: 2px solid #ffd27a;
+    outline-offset: 3px;
+}
+
+.siteButton:active
+{
+    transform: translateY(1px);
+}
+
+.siteButtonSmall
+{
+    min-height: 38px;
+    padding: 4px 15px;
+    font-size: 17px;
+}
+
+.siteButtonQuiet
+{
+    color: #ddd3c2;
+    background: linear-gradient(#2c2725, #1a1615);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 245, 225, 0.14),
+        0 0 0 1px #4a403a,
+        0 0 0 2px #0c0908,
+        2px 3px 5px rgba(0, 0, 0, 0.6);
+}
+
+.siteButtonQuiet:hover,
+.siteButtonQuiet:focus-visible
+{
+    color: #fff3dc;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 245, 225, 0.14),
+        0 0 0 1px #8a7a6a,
+        0 0 0 2px #0c0908,
+        0 0 12px rgba(255, 230, 190, 0.2);
+}
+
+/* Skeleton-hand cursor: "Skeletic Red Hand" by THTH (public domain,
+   rw-designer.com/cursor-set/skeletic-red-hand), recoloured bone white (the full white set
+   is kept outside the site). Two of its poses (browsers only ever show a cursor's first
+   frame, so each is a single frame):
+     default  the half-open hand with the index finger slightly curled in,
+              frame 2 of the set's animated "Text Select"                     point 8 10
+     hover    the index finger out with the others curled in, frame 6 of
+              the set's animated "Link Select"                                point 9 11
+   The points are the fingertips. Text fields keep the normal text cursor, and touch
+   screens never show any of it.
+
+   (On trial against the steel gauntlet, gauntlet-default.png / gauntlet-hover.png with
+   point 0 0: "Gauntlet Cursor" by itsmars, CC0, opengameart.org/content/gauntlet-cursor.)
+
+   It's only used when the visitor hasn't asked their system for more contrast or for
+   forced colours (Windows contrast themes): people who set those often rely on a
+   cursor of their own (larger, inverted, high-contrast), which a page's cursor would
+   replace. Browsers too old to understand these queries keep the normal cursor. */
+@media (forced-colors: none) and (prefers-contrast: no-preference)
+{
+    html
+    {
+        cursor: url("../images/cursors/skeleton-default.png") 8 10, auto;
+    }
+
+    :is(a[href], button:not(:disabled), [role="button"], [type="button"]:not(:disabled), [type="submit"]:not(:disabled), label[for], select, summary)
+    {
+        cursor: url("../images/cursors/skeleton-hover.png") 9 11, pointer;
+    }
+}
+
+input:not([type="button"], [type="submit"], [type="checkbox"], [type="radio"]),
+textarea
+{
+    cursor: text;
+}
+
+
+/* The footer is the stone base the page stands on: the header's slab and bevel. */
+#footer
+{
+    position: relative;
+    min-height: 200px;
+    padding: 48px 170px 30px;   /* room for a gargoyle at each end */
+    margin-top: 45px;
+    overflow: clip;             /* hides the sunk gargoyles' plinths below the slab */
+    text-align: center;
+    color: #d6c4aa;
+    text-shadow: 0 1px 2px #000;
+    background:
+        linear-gradient(to bottom, transparent 30%, rgba(0, 0, 0, 0.35) 100%),
+        linear-gradient(rgba(12, 9, 8, 0.38), rgba(12, 9, 8, 0.38)),
+        url("../images/theme/stone-slab.webp") 0 0 / 512px;
+    border-top: 2px solid #0c0908;
+    box-shadow:
+        inset 0 3px 0 rgba(255, 245, 225, 0.22),
+        inset 0 5px 2px rgba(255, 245, 225, 0.06),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.5),
+        0 -6px 14px rgba(0, 0, 0, 0.7);
+}
+
+/* A gargoyle crouched on its plinth at each end, both looking in toward the text */
+/* Sunk into the footer so its lower edge cuts off part of each plinth: they stand on
+   something below the slab, rather than hover in front of it. #footer clips the rest. */
+.footerGargoyle
+{
+    position: absolute;
+    bottom: -42px;
+    width: 123px;
+    height: 170px;
+    filter: drop-shadow(4px 6px 6px rgba(0, 0, 0, 0.75));
+    pointer-events: none;
+}
+
+.footerGargoyle-left  { left: 24px; }
+/* Mirrored, which also mirrors its shadow, so the shadow's offset is flipped back to
+   fall the same way as the left one's (light from the upper left, as on the stone). */
+.footerGargoyle-right
+{
+    right: 24px;
+    transform: scaleX(-1);
+    filter: drop-shadow(-4px 6px 6px rgba(0, 0, 0, 0.75));
+}
+
+@media (max-width: 767.98px)
+{
+    #footer
+    {
+        min-height: 120px;
+        padding: 24px 76px 20px;
+        font-size: 15px;
+    }
+
+    .footerGargoyle
+    {
+        bottom: -20px;
+        width: 58px;
+        height: 80px;
+    }
+
+    .footerGargoyle-left  { left: 8px; }
+    .footerGargoyle-right { right: 8px; }
+}
+
+/* Social icons, chiselled like the studio name; each catches the torchlight when touched */
+.footerSocial
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 4px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+}
+
+.footerSocial a
+{
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 21px;
+    line-height: 1;
+    color: #e2d9c9;
+    text-decoration: none;
+    filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.75)) drop-shadow(0 1px 0 rgba(255, 240, 210, 0.18));
+    transition: color 0.2s, filter 0.2s, transform 0.1s;
+}
+
+.footerSocial a:hover,
+.footerSocial a:focus-visible
+{
+    color: #ffe3a0;
+    filter: drop-shadow(0 0 6px rgba(255, 140, 40, 0.85));
+    outline: none;
+}
+
+.footerSocial a:focus-visible
+{
+    box-shadow: 0 0 0 2px #ffcf5a;
+}
+
+.footerSocial a:active
+{
+    transform: translateY(1px);
+}
+
+/* Brand icons Bootstrap Icons doesn't have (itch.io): the SVG used as a stencil, filled
+   with the same colour. The image itself is set on the element in footer.html, so its path
+   is read relative to the page rather than to this stylesheet. */
+.footerSocialImage
+{
+    display: block;
+    width: 21px;
+    height: 21px;
+    background: currentColor;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.footerCopyright
+{
+    margin: 0;
+    font-family: var(--font-terminal);
+    font-weight: 400;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: #e2d9c9;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 240, 210, 0.15);
+}
+
+.visitor-counter
+{
+    margin-top: 15px;
+    display: inline-block;
+}
+
+.visitor-counter img
+{
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.visitor-counter img:hover
+{
+    filter: drop-shadow(0 0 0.5rem #AA5500);
+}
+
+
+/* ===================== CultGame page (cultgame.html) =====================
+   The shared banner at the top (_includes/cultgame-hero.html), then the sections, with the
+   press kit at #press. */
+.cultgamePage .cultgameBanner
+{
+    margin-top: 30px;
+}
+
+.cultgameQuickFacts
+{
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+/* The section links: a strip of the header's slab that stays at the top while scrolling */
+.cultgamePageNav
+{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 8px;
+    margin-top: 50px;
+    padding: 6px 10px;
+    border-radius: 0 0 6px 6px;
+    background:
+        linear-gradient(rgba(12, 9, 8, 0.55), rgba(12, 9, 8, 0.55)),
+        url("../images/theme/stone-slab.webp") 0 0 / 512px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 245, 225, 0.18),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+        0 0 0 1px #0c0908,
+        0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+.cultgamePageNav a
+{
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-family: var(--font-terminal);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--heading);
+    text-decoration: none;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.9);
+    transition: color 0.25s, text-shadow 0.25s;
+}
+
+.cultgamePageNav a:hover,
+.cultgamePageNav a:focus-visible
+{
+    color: var(--link-hover);
+    text-shadow: 0 0 8px rgba(255, 150, 50, 0.8);
+}
+
+/* Keep section headings clear of the sticky nav when jumping to them */
+.cultgamePage section[id]
+{
+    scroll-margin-top: 70px;
+}
+
+.press-kit-section
+{
+    margin-top: 56px;
+    margin-bottom: 30px;
+}
+
+/* Key features: each caption beside its clip, alternating sides down the page */
+.cultgameFeature
+{
+    margin-bottom: 36px;
+}
+
+.cultgameFeatureTitle
+{
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+}
+
+@media (min-width: 768px)
+{
+    .cultgameFeature .cultgameFeatureTitle
+    {
+        text-align: right;
+    }
+
+    .cultgameFeature.flex-md-row-reverse .cultgameFeatureTitle
+    {
+        text-align: left;
+    }
+}
+
+.cultgameFeature img,
+.cultgameFeature video
+{
+    border-radius: 6px;
+}
+
+/* Gameplay clips: as wide as their column, but never taller than most of the screen */
+.featureClip
+{
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    background: #000;
+    border: 2px solid #474241;
+}
+
+.cultgamePage h3
+{
+    margin-top: 28px;
+    font-size: 24px;
+}
+
+#trailers h3
+{
+    margin-top: 0;
+}
+
+.pressKitDownload
+{
+    text-align: center;
+    margin: 28px 0;
+}
+
+.pressKitDownloadNote
+{
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+/* The fact sheet: a stone panel ruled into rows */
+.factSheet
+{
+    width: 100%;
+    max-width: 820px;
+    margin: 20px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+.factSheet th,
+.factSheet td
+{
+    padding: 11px 16px;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(255, 245, 225, 0.08);
+}
+
+.factSheet tr:last-child th,
+.factSheet tr:last-child td
+{
+    border-bottom: 0;
+}
+
+.factSheet th
+{
+    width: 30%;
+    font-family: var(--font-terminal);
+    font-weight: 700;
+    font-size: 19px;
+    color: #d8b878;
+    white-space: nowrap;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+
+/* ===================== About page (about.html) ===================== */
+.aboutPage section
+{
+    margin-top: 40px;
+}
+
+.aboutPage .sectionTitle
+{
+    margin-bottom: 22px;
+}
+
+/* The portrait sits to the right of the opening paragraphs */
+.aboutPortrait
+{
+    float: right;
+    width: min(280px, 42%);
+    margin: 4px 0 16px 26px;
+}
+
+.aboutPortrait img,
+.aboutWeeJeff img
+{
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px #0c0908, 0 0 0 2px #3b322c, 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+.aboutWeeJeff
+{
+    max-width: 420px;
+    margin: 22px 0;
+}
+
+.aboutWeeJeff figcaption
+{
+    margin-top: 8px;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+.aboutFavorites
+{
+    clear: both;
+    margin-top: 30px;
+    padding: 20px 26px 22px;
+}
+
+.aboutFavorites h3
+{
+    margin: 0 0 12px;
+    font-size: 26px;
+}
+
+.aboutFavorites dl
+{
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 20px;
+    margin: 0;
+}
+
+.aboutFavorites dt
+{
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.aboutFavorites dd
+{
+    margin: 0;
+}
+
+/* Each list of favorites, separated by gold dots, wrapping between items rather than
+   inside them */
+.aboutFavorites ul
+{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aboutFavorites li
+{
+    display: inline-block;
+    margin-right: 0.35em;
+}
+
+.aboutFavorites li:not(:last-child)::after
+{
+    content: "\00A0\00B7";
+    color: var(--link);
+}
+
+@media (max-width: 575.98px)
+{
+    .aboutPortrait
+    {
+        float: none;
+        width: min(280px, 80%);
+        margin: 0 auto 20px;
+    }
+
+    .aboutFavorites dl
+    {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .aboutFavorites dd
+    {
+        margin-bottom: 8px;
+    }
+}
+
+
+/* ===================== Contact page (contact.html) ===================== */
+.contactPage .pageIntro
+{
+    text-align: center;
+}
+
+.contactGrid
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 36px;
+}
+
+.contactCard
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 30px 24px 28px;
+    text-align: center;
+}
+
+.contactCard h2
+{
+    margin: 0;
+    font-size: 30px;
+}
+
+.contactCard p
+{
+    flex-grow: 1;
+    margin: 0 0 8px;
+}
+
+.contactIcon
+{
+    font-size: 38px;
+    line-height: 1;
+    color: var(--link);
+    text-shadow: 0 0 14px rgba(255, 150, 50, 0.45);
+}
+
+.contactCard .siteButton
+{
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.contactElsewhere
+{
+    margin-top: 36px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+
+/* ===================== Home page (index.html, assets/js/home.js) ===================== */
+
+.homeWelcome
+{
+    max-width: 1200px;
+    margin: 50px auto 0;
+    padding: 0 16px;
+    text-align: center;
+}
+
+/* One line each on desktop. On narrow screens they wrap, and text-wrap: balance
+   evens the lines out so no single word is left alone. */
+.homeHeadline
+{
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 700;
+    color: #ffd9a0;    /* the CultGame logo's peach */
+    text-wrap: balance;
+}
+
+.homeSubhead
+{
+    margin: 10px auto 0;
+    text-wrap: balance;
+}
+
+
+/* CultGame banner: text and download on the left, art on the right */
+.cultgameBanner
+{
+    display: flex;
+    align-items: flex-start;   /* text starts level with the top of the art */
+    gap: 40px;
+    max-width: 1600px;
+    margin: 40px auto 0;
+    padding: 0 3vw;
+}
+
+/* Fixed width so the itch widget keeps its full 552px (itch hides the widget's cover
+   image at 500px and narrower) and both store buttons fit on one line */
+.cultgameBannerContent
+{
+    flex: 0 0 560px;
+    min-width: 0;
+    padding-top: 24px;   /* level with the top of the drawing, below the art's empty top edge */
+}
+
+.cultgameEyebrow
+{
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #999;
+}
+
+.cultgameLogoHeading
+{
+    margin: 14px 0 6px;
+}
+
+/* The CultGame title. The plain white lettering (assets/images/cultgame/cultgame-title.webp) is a
+   stencil: the inner span shows a gradient through it, and the link around it adds the
+   glow, so the glow is drawn by the browser and never cropped.
+   Two dials drive the effect. --logo-heat eases from 0 (at rest) to 1 (hovered) and back,
+   so the title warms up and cools down slowly. --logo-breath loops 0 to 1 and back, and
+   its effect is multiplied by the heat, so it only breathes while warm. Pressing flares
+   the heat briefly past 1. (Registering the dials with @property is what lets them
+   animate; older browsers just switch states without easing.) */
+@property --logo-heat
+{
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+@property --logo-breath
+{
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+.cultgameLogoLink
+{
+    --logo-heat: 0;
+    display: block;
+    max-width: 560px;
+    filter:
+        drop-shadow(0 0 calc(3px + 2px * var(--logo-heat) + 2px * var(--logo-heat) * var(--logo-breath))
+            rgba(255, 160, 65, calc(0.7 + 0.15 * var(--logo-heat))))
+        drop-shadow(0 0 calc(14px + 6px * var(--logo-heat) + 8px * var(--logo-heat) * var(--logo-breath))
+            rgba(255, 95, 20, calc(0.35 + 0.12 * var(--logo-heat) + 0.12 * var(--logo-heat) * var(--logo-breath))));
+    transition: --logo-heat 1.4s ease-in-out;     /* cooling down */
+    animation: logoBreathe 1s ease-in-out infinite alternate paused;   /* in and out: a 2s breath */
+}
+
+.cultgameLogoLink:hover,
+.cultgameLogoLink:focus-visible
+{
+    --logo-heat: 1;
+    outline: none;
+    transition-duration: 1s;                       /* warming up */
+    animation-play-state: running;
+}
+
+.cultgameLogoLink:active
+{
+    --logo-heat: 1.8;
+    transition-duration: 0.12s;
+}
+
+@keyframes logoBreathe
+{
+    from { --logo-breath: 0; }
+    to   { --logo-breath: 1; }
+}
+
+.cultgameLogo
+{
+    display: block;
+    aspect-ratio: 1200 / 213;
+    /* A tall gradient from white-hot to deep orange; which half shows sets the heat */
+    background: linear-gradient(to bottom,
+        #fffbea 0%, #ffe6b0 25%, #ffcf8a 50%, #ff9f45 75%, #e8622a 100%);
+    background-size: 100% 200%;
+    background-position: 0 50%;
+    -webkit-mask: url("../images/cultgame/cultgame-title.webp") center / contain no-repeat;
+            mask: url("../images/cultgame/cultgame-title.webp") center / contain no-repeat;
+    transition: background-position 1.4s ease-in-out, transform 0.15s;
+}
+
+.cultgameLogoLink:hover .cultgameLogo,
+.cultgameLogoLink:focus-visible .cultgameLogo
+{
+    background-position: 0 0;
+    transition-duration: 1s, 0.15s;
+}
+
+.cultgameLogoLink:active .cultgameLogo
+{
+    transform: scale(0.985);
+}
+
+/* Shouted in capitals by CSS, so the text itself stays normal case for screen readers */
+.cultgameTagline
+{
+    margin: 6px 0 12px;
+    font-size: 26px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-shadow: 0 0 12px rgba(255, 40, 20, 0.45);
+}
+
+.cultgameDemoNote
+{
+    margin: 18px 0 0;
+    font-weight: bold;
+}
+
+.cultgameBannerContent .itchWidget
+{
+    margin-top: 10px;
+}
+
+.cultgameMoreLink
+{
+    display: inline-block;
+    margin-top: 16px;
+}
+
+.cultgameBannerContent .cultgameQuickFacts
+{
+    margin-bottom: 0;
+}
+
+/* The key art, shown whole. assets/js/home.js drifts it slightly as the page scrolls, so it
+   seems further away than the text. Its sides and bottom fade into the page, whose
+   colour matches the art's background (lossy WebP shifts that colour by a shade, so the
+   fades are long enough to hide the seam): two fades, one across and one down, combined
+   so a point is visible only where both allow it. Capped at the image's own width so it never
+   blurs from being enlarged; raise --art-width with a bigger image. */
+.cultgameArtFrame
+{
+    --art-width: 900px;
+    position: relative;
+    flex: 0 1 var(--art-width);
+    min-width: 0;
+    margin: 0 auto;
+}
+
+.cultgameArt
+{
+    display: block;
+    will-change: transform;
+}
+
+.cultgameArt img
+{
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: filter 0.6s;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+        linear-gradient(to bottom, #000 82%, transparent);
+    -webkit-mask-composite: source-in;
+            mask-image:
+        linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+        linear-gradient(to bottom, #000 82%, transparent);
+            mask-composite: intersect;
+}
+
+.cultgameArt:hover img
+{
+    filter: brightness(1.08) saturate(1.1);
+}
+
+/* Embers, built the way game particle systems build them: each one rises on a
+   slight drift (the outer span) while wobbling side to side and flickering (the
+   inner i). Over its life it cools from yellow-white to orange to deep red and
+   shrinks; it fades in fast and out slowly. Every ember sets its own --x, --size,
+   --dur, --delay, --drift and --sway in index.html so no two move together. */
+.cultgameEmbers
+{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    container-type: size;   /* lets an ember rise the frame's full height (cqh) */
+}
+
+.cultgameEmbers span
+{
+    position: absolute;
+    bottom: -16px;
+    left: var(--x);
+    opacity: 0;
+    animation: emberRise var(--dur) cubic-bezier(0.3, 0.2, 0.6, 1) var(--delay) infinite;
+}
+
+.cultgameEmbers i
+{
+    display: block;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    animation:
+        emberCool var(--dur) linear var(--delay) infinite,
+        emberSway var(--sway, 3s) ease-in-out var(--delay) infinite alternate,
+        emberFlicker 1.7s steps(1) var(--delay) infinite;
+}
+
+/* The paused class is set by assets/js/home.js while the banner is off screen */
+.cultgameEmbers.paused span,
+.cultgameEmbers.paused i
+{
+    animation-play-state: paused;
+}
+
+@keyframes emberRise
+{
+    0%   { transform: translate(0, 0);                         opacity: 0; }
+    6%   {                                                      opacity: 1; }
+    55%  {                                                      opacity: 0.85; }
+    100% { transform: translate(var(--drift), -105cqh);        opacity: 0; }
+}
+
+@keyframes emberCool
+{
+    0%
+    {
+        scale: 1;
+        background: #fff6dc;
+        box-shadow: 0 0 6px 2px rgba(255, 220, 140, 0.95), 0 0 16px 6px rgba(255, 150, 40, 0.5);
+    }
+    35%
+    {
+        scale: 0.85;
+        background: #ffc060;
+        box-shadow: 0 0 6px 2px rgba(255, 150, 40, 0.9), 0 0 16px 6px rgba(255, 100, 20, 0.4);
+    }
+    75%
+    {
+        scale: 0.6;
+        background: #ff6a20;
+        box-shadow: 0 0 5px 2px rgba(255, 80, 20, 0.8), 0 0 12px 4px rgba(200, 40, 10, 0.3);
+    }
+    100%
+    {
+        scale: 0.35;
+        background: #b8260c;
+        box-shadow: 0 0 4px 1px rgba(180, 30, 10, 0.6), 0 0 8px 2px rgba(120, 20, 5, 0.2);
+    }
+}
+
+@keyframes emberSway
+{
+    from { translate: -7px 0; }
+    to   { translate: 7px 0; }
+}
+
+@keyframes emberFlicker
+{
+    0%   { opacity: 1; }
+    17%  { opacity: 0.75; }
+    23%  { opacity: 1; }
+    58%  { opacity: 0.85; }
+    64%  { opacity: 1; }
+    81%  { opacity: 0.7; }
+    86%  { opacity: 1; }
+}
+
+
+/* No drifting embers, breathing logo or burning torches for visitors who've asked for less motion */
+@media (prefers-reduced-motion: reduce)
+{
+    .cultgameEmbers
+    {
+        display: none;
+    }
+
+    .cultgameLogoLink
+    {
+        animation: none;
+    }
+
+    .siteTorchFlame,
+    .siteTorch::before
+    {
+        animation: none;
+    }
+
+    .ctaCoin,
+    .ctaCoin::after
+    {
+        animation: none !important;
+    }
+
+    /* Rune stones still light up, but nothing moves or flickers; the CultGame stone shows
+       its drips already run, with no falling drops */
+    .runeStone:is(:hover, :focus-visible) .runeDrips i
+    {
+        height: var(--len);
+    }
+
+    .runeStone .runeDrips i,
+    .runeStone .runeDrips i::before,
+    .runeStone .runeDrips i::after,
+    .runeStone[data-magic="blood"] .runeLabel
+    {
+        animation: none !important;
+        transition: none;
+    }
+
+    .runeStone .runeGlyph,
+    .runeStone .runeGlyph::before,
+    .runeStone .runeGlyph::after
+    {
+        animation: none !important;
+    }
+
+    .runeStone:not([data-magic="dawn"]) .runeGlyph::before,
+    .runeStone:not([data-magic="dawn"]) .runeGlyph::after,
+    .runeStone[data-magic="storm"]::after
+    {
+        display: none;
+    }
+}
+
+
+/* Narrower screens: the banner stacks, art on top and text below */
+@media (max-width: 1099.98px)
+{
+    .cultgameBanner
+    {
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .cultgameBannerContent
+    {
+        flex: none;
+        width: 100%;
+        max-width: 560px;
+    }
+
+    .cultgameArtFrame
+    {
+        flex: none;
+        width: 100%;
+        max-width: var(--art-width);
+    }
+}
+
+
+/* Phones and small tablets */
+@media (max-width: 767.98px)
+{
+    .cultgameBanner
+    {
+        padding: 0 16px;
+    }
+}

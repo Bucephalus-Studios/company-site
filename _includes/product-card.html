@@ -13,19 +13,19 @@
     meta            HTML for the small info line (license, dates)
     actions         HTML for the buttons
 {%- endcomment -%}
-<div class="productCard">
+<div class="productCard stonePanel">
     {%- if include.image %}
     <img src="{{ include.image }}" alt="" class="productCardImage" loading="lazy">
     {%- endif %}
     <div class="productCardTop">
-        <h3><a href="{{ include.url }}" target="_blank" rel="noopener" class="consoleOrange">{{ include.title | escape }}</a></h3>
+        <h3><a href="{{ include.url }}" target="_blank" rel="noopener">{{ include.title | escape }}</a></h3>
         <div class="productCardBadges">{{ include.badges }}</div>
     </div>
     <p class="productCardDescription">
         {%- if include.description -%}
             {{ include.description | escape }}
         {%- else -%}
-            <span class="consoleCyan">No description available</span>
+            <span class="productCardMissing">No description available</span>
         {%- endif -%}
     </p>
     {%- if include.install %}

@@ -1,0 +1,7 @@
+<!-- A burning wall torch, purely decorative. The flame is a sprite sheet stepped through
+     by CSS (.siteTorchFlame in assets/css/style.css); the torch itself is an SVG drawn over
+     the base of the flame. Usage: include torch.html side="left" (or "right"). -->
+<span class="siteTorch siteTorch-{{ include.side }}" aria-hidden="true">
+    <span class="siteTorchFlame"></span>
+    <img class="siteTorchBody" src="assets/images/theme/torch.svg" width="30" height="34" alt="">
+</span>

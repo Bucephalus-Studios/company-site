@@ -1,22 +1,31 @@
-# The site's main menu (_includes/header.html), in order.
+# The site's main menu (_includes/header.html), in order: the work first, then who we are,
+# then how to reach us. Home isn't listed: the studio's emblem and name link there. Social
+# links (and the Linktree) live in the footer, in _data/social.yml.
+#
+# Each item is a rune stone that wakes when touched.
 # url: where the link goes. page_url: the page's URL as Jekyll sees it (page.url), used to
-# mark the page you're on. Leave page_url out for links that leave the site.
+#   mark the page you're on. Leave page_url out for links that leave the site.
+# rune: the glyph carved into its stone (Elder Futhark, chosen for its meaning).
+# magic: which spell it casts on hover/focus; the effects are in assets/css/style.css
+#   under "Rune stones".
 # With more games, CultGame can become a "Games" dropdown listing each one.
-- label: Home
-  url: index.html
-  page_url: /
-- label: About
-  url: about.html
-  page_url: /about.html
 - label: CultGame
   url: cultgame.html
   page_url: /cultgame.html
+  rune: ᚦ          # thurisaz: the thorn, giants and dread things
+  magic: blood     # the letters fill with blood, which drips from the stone
 - label: Software
   url: software.html
   page_url: /software.html
-- label: Links
-  url: https://linktr.ee/bucephalus_studios
-  external: true
+  rune: ᛋ          # sowilo: the sun and the lightning bolt, energy
+  magic: storm     # lightning crackles around the stone
+- label: About
+  url: about.html
+  page_url: /about.html
+  rune: ᛖ          # ehwaz: the horse (for Bucephalus)
+  magic: dawn      # rays of golden light break out behind the rune
 - label: Contact
   url: contact.html
   page_url: /contact.html
+  rune: ᚨ          # ansuz: the voice, messages
+  magic: wisp      # a teal spirit-flame flickers and a ripple resonates out
